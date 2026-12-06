@@ -46,6 +46,7 @@ const CLAUSES: LegalClause[] = [
       "Duoly works without an account on one phone. Signing in with Google or Apple gives us your name, email address and an account ID, and keeps your couple’s data on our servers (Supabase) so it syncs and survives a new phone: the couple’s names and start date, the cover photo and avatars, your notes and their photos, and the daily mood you share. Your notes sync only between the phones signed in to your own account; your partner never sees them.",
       "Once you pair with your partner, the two accounts share a private space that only the two of you can read: Duo messages and the photos sent in them, the chat theme, your Secret Questions cards and both answers, and reminders. To tell your partner’s phone that something new arrived, we keep its push token (Firebase Cloud Messaging) with the account; a push names the sender but never carries what was written or sent. Unpairing, or deleting either account, deletes that shared space with all its messages, photos, cards and answers.",
       "Note photos added since 6 August 2026 and Duo photos are stored privately and opened only through links that expire after an hour. Note photos added before that date, the cover photo and the avatars are stored at long, unguessable addresses that open for anyone who has the exact address; nobody can list them.",
+      "As we switch it on, newer versions of the app store the note photos, avatars and cover photos you upload with Cloudflare (R2), through a service we run on Cloudflare Workers, instead of Supabase. Your account, your other data, Duo messages and Duo photos stay with Supabase, and photos uploaded before stay where they are. On Cloudflare too, note photos are stored privately and opened only through links that expire after an hour, which the app asks for on behalf of your own account, while avatars and cover photos open for anyone who has the exact address. When you upload a photo, the app sends your sign-in token so that this service can check your account with Supabase; it does not log the token, your account ID or the photo’s address. Like any web service, Cloudflare receives the IP address of each request.",
     ],
   },
   {
@@ -66,7 +67,7 @@ const CLAUSES: LegalClause[] = [
   },
   {
     title: "Duoly in Love: signing out and deleting your account",
-    body: "Signing out erases everything Duoly kept on the phone and restarts the app as if newly installed; notes that have not synced yet are lost, and the app warns you first. Delete account, at the bottom of the Us tab, deletes your photos and files, your notes, moods, couple data, Duo conversation and Secret Questions from our servers, then your account itself, and erases Duoly’s data on the phone. If a step fails the app says so and keeps your account as it was. If a file could not be deleted, email us and we will remove it. Purchases belong to your store account and are not affected.",
+    body: "Signing out erases everything Duoly kept on the phone and restarts the app as if newly installed; notes that have not synced yet are lost, and the app warns you first. Delete account, at the bottom of the Us tab, deletes your photos and files, your notes, moods, couple data, Duo conversation and Secret Questions from our servers, then your account itself, and erases Duoly’s data on the phone. If a step fails the app says so and keeps your account as it was. If a file could not be deleted, email us and we will remove it. Deleting a note deletes its photos wherever they are stored. Deleting your account deletes your photos on Cloudflare before anything else; any it misses, and avatars and cover photos you have replaced there, are removed in a monthly clean-up. Cloudflare keeps no backup of them, so a deleted photo is gone for good, though a phone that has shown it may still hold a copy in its cache. Purchases belong to your store account and are not affected.",
   },
   {
     title: "Garage to AGI",
@@ -94,7 +95,7 @@ const CLAUSES: LegalClause[] = [
   {
     title: "Who receives data",
     body: [
-      "Depending on the app: Google Play and the App Store (distribution, billing), RevenueCat (purchases), Google AdMob and its consent platform, Unity LevelPlay and Unity Ads (ads), Firebase (analytics, crash reports, performance, remote settings, push, AI write, and Garage to AGI’s online features), Supabase (Duoly’s accounts, sync, pairing and Duo) and Cloudflare (this website). Each processes data under its own policy, and we configure them to collect what the feature needs.",
+      "Depending on the app: Google Play and the App Store (distribution, billing), RevenueCat (purchases), Google AdMob and its consent platform, Unity LevelPlay and Unity Ads (ads), Firebase (analytics, crash reports, performance, remote settings, push, AI write, and Garage to AGI’s online features), Supabase (Duoly’s accounts, sync, pairing, Duo and photos) and Cloudflare (this website, and storing and delivering Duoly’s photos). Each processes data under its own policy, and we configure them to collect what the feature needs.",
       "We also share data with authorities when the law requires it, and with a buyer of an app if it is ever transferred (we will tell you first). We do not sell your personal information.",
     ],
   },
@@ -126,7 +127,7 @@ export default function PrivacyPage() {
       <JsonLd data={breadcrumbs(routes.privacy)} />
       <LegalDocument
         title="Privacy Policy"
-        effective="19 November 2026"
+        effective="7 December 2026"
         clauses={CLAUSES}
         appendix={<LegalText id={GAME_POLICY_ID} source={garageToAgiPrivacy} />}
         seeAlso={

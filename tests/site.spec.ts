@@ -490,6 +490,9 @@ test("the privacy page publishes Garage to AGI's own policy in full", async ({ p
   await expect(sections.first()).toHaveText("1. Who we are");
   await expect(sections.last()).toHaveText("15. Contact");
   await expect(policy).toContainText("The WORLD map.");
+  await expect(policy).toContainText("the furthest day of the daily reward claimed");
+  // Duoly's photos uploaded from newer versions are stored with Cloudflare; the studio's clauses say so.
+  await expect(page.locator("main")).toContainText("with Cloudflare (R2)");
   await expect(policy.locator("table")).toHaveCount(4);
   await expect(page.locator("main")).not.toContainText(/TO BE COMPLETED|Notes for the owner/);
   // The studio's clause for the game points to it.

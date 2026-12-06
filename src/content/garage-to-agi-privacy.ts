@@ -1,14 +1,16 @@
 /*
- * Garage to AGI's privacy policy as the owner approved it on 19 November 2026: sections 1 to 15 of
- * docs/legal/privacy-policy.md in the game's repo (commit 13718ac), word for word, with the owner's blanks filled in
- * (the date; Vietnam; admin@dantech.app; the postal address line left out, as no public address is set). The privacy
+ * Garage to AGI's privacy policy as the owner approved it: sections 1 to 15 of docs/legal/privacy-policy.md in the
+ * game's repo (commit 9d8bf6c, the RevenueCat markers of version 1.3.1), word for word but for "a few markers of your
+ * game" where the repo says markers "of how far you got" (the notifications switch is not progress), with the owner's
+ * blanks filled in (the date it went live here; Vietnam; admin@dantech.app; the postal address line left out, as no
+ * public address is set). The privacy
  * page renders it with LegalMarkdown. To publish a new version, copy that file's public part here again, one string
  * per line, and update the date.
  */
 export const garageToAgiPrivacy = [
   "# Privacy Policy: Garage to AGI",
   "",
-  "Last updated: 19 November 2026",
+  "Last updated: 7 December 2026",
   "",
   "This policy explains what information the Garage to AGI mobile game (\"the game\") collects, why, who",
   "receives it and the choices you have. It applies to the game on Google Play (`com.dantech.idle_ai_lab`)",
@@ -42,12 +44,12 @@ export const garageToAgiPrivacy = [
   "",
   "| Information | Who receives it | Why |",
   "|---|---|---|",
-  "| Your game progress (the save and its safety copies), settings (music, sound effects, haptics, notifications, online features), a record of the tutorial steps already reported, the purchase ledger and subscription cache, and the clock and uptime readings used to pay time-away earnings | No one: it stays on your device and in your device backup (section 6) | Run the game, pay time-away earnings fairly, credit every purchase exactly once |",
+  "| Your game progress (the save and its safety copies), settings (music, sound effects, haptics, notifications, online features), a record of the tutorial steps already reported, the purchase ledger and subscription cache, and the clock and uptime readings used to pay time-away earnings | No one: it stays on your device and in your device backup (section 6), except the few markers listed for RevenueCat below | Run the game, pay time-away earnings fairly, credit every purchase exactly once |",
   "| Your device's advertising identifiers (on Android the advertising ID and app set ID; on iPhone the IDFA, only if you allow tracking), your IP address and the approximate location derived from it, device and app information, ad requests and your interactions with ads (views, taps, rewards earned), and diagnostic information | Google (AdMob and its User Messaging Platform) | Show the rewarded ads you choose, confirm the reward, measure ads and prevent fraud; ads are personalised only with your consent where consent is required |",
   "| An app instance ID, game events (for example tutorial steps, models shipped, funding rounds closed, chips earned and spent, ads watched, and purchases with product, value and currency), properties such as your current and furthest era, whether you have bought anything and whether VC Backing is active, device model, OS version, language and the approximate location derived from your IP address; the advertising ID only while advertising storage is allowed (where Google's consent form applies, only with your consent) | Google (Firebase Analytics) | Understand how the game is played and balance it |",
   "| Crash reports: the stack trace, device model, OS version, free memory and storage, the app's state at the time of the crash and the game's recent log lines, and a crash-reporting installation ID | Google (Firebase Crashlytics) | Find and fix crashes |",
   "| A Firebase installation ID, the app version, and your device's language, country and time zone | Google (Firebase Remote Config) | Deliver game settings without an update: daily ad limits, some prices in chips within fixed ranges, feature switches, the links shown in Settings and which ads to request |",
-  "| A random anonymous app user ID created by the purchases SDK, your purchase history (product, transaction ID, price, currency, dates and subscription status), store receipt data, and device and app information; while analytics storage is allowed (where Google's consent form applies, only with your consent), also the Firebase app instance ID (removed when it no longer is) | RevenueCat, and Google or Apple as the store you buy from | Validate, deliver and restore purchases and subscriptions; purchase statistics, matched with game analytics only while analytics storage is allowed |",
+  "| A random anonymous app user ID created by the purchases SDK, your purchase history (product, transaction ID, price, currency, dates and subscription status), store receipt data, and device and app information; while analytics storage is allowed (where Google's consent form applies, only with your consent), also the Firebase app instance ID and a few markers of your game: the furthest tutorial step and where you skipped the story or the tutorial, your era and furthest model, how many times you made an Exit (in groups), the furthest day of the daily reward claimed, and whether the game's notifications are on (all removed when analytics storage no longer is) | RevenueCat, and Google or Apple as the store you buy from | Validate, deliver and restore purchases and subscriptions; purchase statistics, and how far players get and how many come back, matched with game analytics only while analytics storage is allowed |",
   "| Your consent and tracking choices | Your device; Google receives the consent signal | Remember and apply your choices |",
   "| Your email address and anything you write to us | Us and our email provider | Answer your support request |",
   "",
