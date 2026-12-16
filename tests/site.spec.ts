@@ -1,7 +1,10 @@
 import { expect, test, type Page } from "@playwright/test";
 import { BANNED, NOT_YET } from "./copy-rules";
 
-const GAME_LISTING = "https://play.google.com/store/apps/details?id=com.dantech.idle_ai_lab";
+const GAME_LISTINGS = {
+  googlePlay: "https://play.google.com/store/apps/details?id=com.dantech.idle_ai_lab",
+  appStore: "https://apps.apple.com/us/app/garage-to-agi-idle-llm-lab/id6822002286",
+};
 const BLOCK_PUZZLE_LISTINGS = {
   googlePlay: "https://play.google.com/store/apps/details?id=com.creative.bbpuzzle",
   appStore: "https://apps.apple.com/vn/app/block-puzzle-original/id1268716035",
@@ -154,7 +157,6 @@ test.describe("home page games", () => {
     for (const value of [text, ...alts, ...files]) {
       expect(value, "the card mentions a banned topic").not.toMatch(BANNED);
       expect(value, "the card mentions a feature the app lacks").not.toMatch(NOT_YET);
-      expect(value, "the card promises an iPhone release").not.toMatch(/\b(iphone|ios|app store)\b/i);
     }
   });
 });
@@ -274,20 +276,22 @@ test.describe("Garage to AGI page", () => {
     expect(await response.text()).toContain("<loc>https://dantech.app/idle-ai-tycoon/</loc>");
   });
 
-  test("links its Google Play listing and promises no iPhone release", async ({ page }) => {
+  test("links its Google Play and App Store listings", async ({ page }) => {
     await page.goto(GAME);
-    await expect(page.getByText("Out now on Google Play").first()).toBeVisible();
-    // The hero, the install bar and the closing section each have the store button.
+    await expect(page.getByText("Out now on Google Play and the App Store").first()).toBeVisible();
+    // The hero and the closing section each have both store buttons.
+    for (const place of [page.locator("#hero-install"), page.locator("#download")]) {
+      await expect(place.getByRole("link", { name: /Google Play/ })).toHaveAttribute("href", GAME_LISTINGS.googlePlay);
+      await expect(place.getByRole("link", { name: /App Store/ })).toHaveAttribute("href", GAME_LISTINGS.appStore);
+    }
     const stores = page.locator("main a[href*='play.google.com'], main a[href*='apps.apple.com']");
-    await expect(stores).toHaveCount(3);
     for (const store of await stores.all()) {
-      await expect(store).toHaveAttribute("href", GAME_LISTING);
+      expect(Object.values(GAME_LISTINGS)).toContain(await store.getAttribute("href"));
       await expect(store).toHaveAttribute("target", "_blank");
     }
-    await expect(page.locator("main")).not.toContainText(/\b(iphone|ios|app store)\b/i);
   });
 
-  test("the install bar shows only between the hero's buttons and the closing section", async ({ page }) => {
+  test("the install bar shows only between the hero's buttons and the closing section", async ({ page, isMobile }) => {
     await page.goto(GAME);
     const bar = page.getByRole("complementary", { name: "Garage to AGI", includeHidden: true });
     await expect(bar).toHaveAttribute("data-visible", "false");
@@ -299,6 +303,8 @@ test.describe("Garage to AGI page", () => {
     await expect(bar).toHaveAttribute("data-visible", "true");
     await expect(bar).not.toHaveAttribute("inert", "");
     await expect(bar.getByRole("link", { name: /Google Play/ })).toBeVisible();
+    // A phone gets only its own store (the mobile project is an Android phone); a computer gets both.
+    await expect(bar.getByRole("link", { name: /App Store/ })).toHaveCount(isMobile ? 0 : 1);
 
     await page.locator("#download").scrollIntoViewIfNeeded();
     await expect(bar).toHaveAttribute("data-visible", "false");
@@ -334,31 +340,38 @@ test.describe("Garage to AGI page", () => {
     await expect(video).toHaveJSProperty("paused", false);
   });
 
-  test("a computer gets a QR code of the listing, a phone does not", async ({ page, hasTouch }) => {
+  test("a computer gets a QR code of each listing, a phone does not", async ({ page, hasTouch }) => {
     await page.goto(GAME);
-    const codes = page.getByRole("img", { name: "QR code that opens Garage to AGI on Google Play", includeHidden: true });
-    await expect(codes).toHaveCount(2);
+    const codes = page.getByRole("img", { name: /^QR code that opens Garage to AGI on (Google Play|the App Store)$/, includeHidden: true });
+    // Both stores, in the hero and in the closing section.
+    await expect(codes).toHaveCount(4);
     if (hasTouch) {
       for (const code of await codes.all()) await expect(code).toBeHidden();
       return;
     }
-    await expect(codes.first()).toBeVisible();
+    const hero = page.locator("#hero-install ~ figure").getByRole("img");
+    await expect(hero).toHaveCount(2);
+    for (const code of await hero.all()) await expect(code).toBeVisible();
     // Chromium has a QR decoder on macOS and Windows, not on Linux.
-    const decoded = await codes.first().evaluate(async (svg) => {
+    const decoded = await hero.evaluateAll(async (svgs) => {
       if (!("BarcodeDetector" in window)) return null;
-      const source = new XMLSerializer().serializeToString(svg);
-      const image = new Image();
-      image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(source)}`;
-      await image.decode();
-      const canvas = new OffscreenCanvas(360, 360);
-      canvas.getContext("2d")?.drawImage(image, 0, 0, 360, 360);
       type Detector = { detect(source: ImageBitmapSource): Promise<{ rawValue: string }[]> };
       const BarcodeDetector = (window as unknown as { BarcodeDetector: new (options: object) => Detector }).BarcodeDetector;
-      const codes = await new BarcodeDetector({ formats: ["qr_code"] }).detect(await createImageBitmap(canvas));
-      return codes.map((code) => code.rawValue);
+      const values: string[] = [];
+      for (const svg of svgs) {
+        const source = new XMLSerializer().serializeToString(svg);
+        const image = new Image();
+        image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(source)}`;
+        await image.decode();
+        const canvas = new OffscreenCanvas(360, 360);
+        canvas.getContext("2d")?.drawImage(image, 0, 0, 360, 360);
+        const codes = await new BarcodeDetector({ formats: ["qr_code"] }).detect(await createImageBitmap(canvas));
+        values.push(...codes.map((code) => code.rawValue));
+      }
+      return values;
     });
     test.skip(decoded === null, "this Chromium has no BarcodeDetector");
-    expect(decoded).toEqual([GAME_LISTING]);
+    expect(decoded).toEqual([GAME_LISTINGS.googlePlay, GAME_LISTINGS.appStore]);
   });
 
   test("the gameplay loop is silent, loops and stays still for reduced motion", async ({ page }) => {

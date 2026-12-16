@@ -67,7 +67,7 @@ Copy that repeats or is data-like sits in `src/content/` (`site.ts` links, store
 
 `components/store-button.tsx` is the light store badge (Google Play, App Store) used by the products sections, the 1010!
 home card and the game page (hero, install bar, closing section). `lib/qr-code.ts` is a small QR Code encoder (byte mode,
-level M, versions 1 to 6) that `idle-ai-tycoon/google-play-qr.tsx` runs at build time, so the page ships a finished SVG.
+level M, versions 1 to 6) that `idle-ai-tycoon/store-qr-codes.tsx` runs at build time, so the page ships finished SVGs.
 
 ## Tests (`tests/`)
 
@@ -75,7 +75,8 @@ level M, versions 1 to 6) that `idle-ai-tycoon/google-play-qr.tsx` runs at build
   per-page share metadata; active nav state; product deep links, same-page links and direct hash visits land
   below the sticky header (including the wrapped mobile header); reduced motion; new pages open at the top;
   FAQ accordion; contact mailto contents and focus; newsletter fallback; 404 status, and that a miss is never served from a cache. The game page has its own group: share
-  card and sitemap entry, every Google Play link and no iPhone promise, the install bar's visibility and inertness, the QR code
+  card and sitemap entry, both store links in the hero and closing section, the install bar's visibility, inertness and
+  store (one on a phone, both on a computer), the QR codes
   (decoded with Chromium's `BarcodeDetector` where it exists, hidden on touch screens), the questions' answers in the page, no
   ads/purchase/upgrade words (text, alt texts, labels, file names, metadata, JSON-LD, the install bar), the hero link
   below the sticky header, every picture and the pixel font served, hard-edged pixel art, and the font preloaded on that page only.

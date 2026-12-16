@@ -51,11 +51,16 @@ test("the FAQ markup has one question for each visible question", () => {
   expect(questions).toEqual(faqGroups.flatMap((group) => group.items.map((item) => item.q)));
 });
 
-test("the game's markup links its Google Play listing and claims no price, offer or rating", () => {
+test("the game's markup links its store listings and claims no price, offer or rating", () => {
   const game = gamePage() as Record<string, unknown>;
+  const listings = [
+    "https://play.google.com/store/apps/details?id=com.dantech.idle_ai_lab",
+    "https://apps.apple.com/us/app/garage-to-agi-idle-llm-lab/id6822002286",
+  ];
   expect(game["@type"]).toBe("VideoGame");
-  expect(game.sameAs).toEqual(["https://play.google.com/store/apps/details?id=com.dantech.idle_ai_lab"]);
-  expect(game.installUrl).toBe("https://play.google.com/store/apps/details?id=com.dantech.idle_ai_lab");
+  expect(game.operatingSystem).toBe("Android, iOS");
+  expect(game.sameAs).toEqual(listings);
+  expect(game.installUrl).toEqual(listings);
   for (const key of ["offers", "aggregateRating", "review", "isAccessibleForFree", "datePublished"]) {
     expect(game, `${key} says more than the page does`).not.toHaveProperty(key);
   }

@@ -1,9 +1,9 @@
 import { StoreButton } from "@/components/store-button";
-import { anchors, game, sections } from "@/content/idle-ai-tycoon";
-import { storeLinks } from "@/content/site";
+import ui from "@/components/ui.module.css";
+import { anchors, game, listings, sections } from "@/content/idle-ai-tycoon";
 import styles from "./game.module.css";
-import { GooglePlayQr } from "./google-play-qr";
 import { PixelImage } from "./pixel-image";
+import { StoreQrCodes } from "./store-qr-codes";
 
 /** The page's closing call to install, before the studio newsletter. */
 export function DownloadSection() {
@@ -25,8 +25,12 @@ export function DownloadSection() {
             {game.status}
           </span>
         </div>
-        <StoreButton store="googlePlay" href={storeLinks.garageToAgiGooglePlay} />
-        <GooglePlayQr large />
+        <div className={`${ui.buttonRow} ${styles.downloadButtons}`}>
+          {listings.map(({ store, href }) => (
+            <StoreButton key={store} store={store} href={href} />
+          ))}
+        </div>
+        <StoreQrCodes large />
       </div>
     </section>
   );

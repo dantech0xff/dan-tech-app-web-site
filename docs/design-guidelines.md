@@ -35,11 +35,12 @@ Code: `src/app/idle-ai-tycoon/`, `src/components/idle-ai-tycoon/` (one CSS modul
   100 layers) and give none for minds, achievements or specialists, which grow. English, like the rest of the site. All
   copy sits in `src/content/idle-ai-tycoon.ts`. A Playwright test scans the page text, alt texts, aria labels, image file
   names and metadata for the banned words and the unreleased features.
-- **Status.** The game is out on Google Play (released 2026-10-15), so the hero says "Out now on Google Play"
-  next to a Google Play `StoreButton` (`components/store-button.tsx`), with no promise of an iPhone release.
+- **Status.** The game is out on Google Play (released 2026-10-15) and the App Store (released 2026-12-07, iOS 15.0 or
+  later), so the hero says "Out now on Google Play and the App Store" next to a `StoreButton`
+  (`components/store-button.tsx`) for each. Both listings, in that order, come from `listings` in the content file.
 - **Home card.** The game's card on the home page (`GarageToAgiCard` in `components/home/products-teaser.tsx`) takes its
   words from `game.card` and follows the same rules; a test scans its text, alt texts and file names.
-- **Structured data.** `gamePage()` in `src/lib/structured-data.ts` marks the page up as a `VideoGame` from the same content file and links the Google Play listing (`sameAs`, `installUrl`); it states no offer, rating or release date. The banned-word test scans it like the visible copy. Its line in `llms.txt` (built from the same content) follows the same rules, and a test checks it.
+- **Structured data.** `gamePage()` in `src/lib/structured-data.ts` marks the page up as a `VideoGame` from the same content file and links both store listings (`sameAs`, `installUrl`; `operatingSystem` "Android, iOS"); it states no offer, rating or release date. The banned-word test scans it like the visible copy. Its line in `llms.txt` (built from the same content) follows the same rules, and a test checks it.
 - **Share card.** `share/idle-ai-tycoon.png` says only the game's name and genre ("Idle AI tycoon · Pixel art"): no status, price, ads or release wording, so it never goes stale and obeys the copy rules. Re-render it with `npm run share-images` after changing `scripts/share-images/game.html` or the art it uses.
 - **Palette.** The game's own (Sweetie 16), declared on `.page` in `game.module.css`: `--g-ink #1A1C2C`, `--g-panel #333C57`,
   `--g-lime #A7F070`, `--g-gold #FFCD75`, `--g-orange #EF7D57`, `--g-blue #41A6F6` and the rest. Rarity frames use the game's
@@ -60,10 +61,13 @@ Code: `src/app/idle-ai-tycoon/`, `src/components/idle-ai-tycoon/` (one CSS modul
   cash. Left out: the Hall of Minds, whose "4/19" and trophy count would state counts that grow. The loop is
   silent, plays only while on screen, does not start by itself with reduced motion or Save-Data, and has a pause
   button (`gameplay-video.tsx`). Re-capture rather than reuse older store art, and keep the same rules.
-- **Install paths.** The Google Play button sits in the hero, in an install bar (`install-bar.tsx`) that shows once the
-  hero's buttons have scrolled away and hides again at the closing `#download` section, and in that section. The bar is
-  `inert` while hidden. On a computer (no touch, at least 760px wide) the hero and the closing section also show the
-  listing as a QR code, encoded at build time by `src/lib/qr-code.ts` (no dependency; a test decodes it).
+- **Install paths.** Both store buttons sit in the hero and in the closing `#download` section. Between them an install
+  bar (`install-bar.tsx`) shows once the hero's buttons have scrolled away and hides again at that section; it is `inert`
+  while hidden. The bar shows only the store of the visitor's phone or tablet (Google Play on Android, the App Store on
+  iPhone and iPad), read from the browser once the page runs, so the game's name keeps its room; on anything else it
+  shows both, and below 640px it then drops the name and keeps the icon and the buttons. On a computer (no touch, at
+  least 760px wide) the hero and the closing section also show each listing as a QR code with the store's name under it
+  (`store-qr-codes.tsx`), encoded at build time by `src/lib/qr-code.ts` (no dependency; a test decodes both).
   The loss-spike dialog is rebuilt in CSS from the game's `Main.dc.html` (colours, wording, bevelled buttons); it is a picture
   with `role="img"` and an `aria-label` built from the same strings, so its numbers reach assistive tech too.
 - **Font.** Jersey 10 (SIL Open Font License), the Latin subset Google Fonts serves, in `public/fonts/jersey-10.woff2` with

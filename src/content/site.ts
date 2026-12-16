@@ -17,6 +17,7 @@ export const storeLinks = {
   blockPuzzleGooglePlay: "https://play.google.com/store/apps/details?id=com.creative.bbpuzzle",
   blockPuzzleAppStore: "https://apps.apple.com/vn/app/block-puzzle-original/id1268716035",
   garageToAgiGooglePlay: "https://play.google.com/store/apps/details?id=com.dantech.idle_ai_lab",
+  garageToAgiAppStore: "https://apps.apple.com/us/app/garage-to-agi-idle-llm-lab/id6822002286",
 } as const;
 
 export type SocialChannel = {

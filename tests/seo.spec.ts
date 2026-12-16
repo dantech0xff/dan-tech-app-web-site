@@ -195,7 +195,7 @@ test("the FAQ markup matches the questions on the page", async ({ page }) => {
 test("the game page describes the game and nothing it does not promise", async ({ page }) => {
   await page.goto(routes.idleAiTycoon);
   const game = (await structuredData(page)).nodes.find((node) => node["@type"] === "VideoGame");
-  expect(game).toMatchObject({ name: "Garage to AGI", url: `${ORIGIN}${routes.idleAiTycoon}`, operatingSystem: "Android" });
+  expect(game).toMatchObject({ name: "Garage to AGI", url: `${ORIGIN}${routes.idleAiTycoon}`, operatingSystem: "Android, iOS" });
   expect(Object.keys(game!)).not.toEqual(expect.arrayContaining(["offers"]));
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(String(game!.name));
 });

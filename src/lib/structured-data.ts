@@ -1,5 +1,5 @@
 import { faqGroups } from "@/content/faq";
-import { art, game, screens } from "@/content/idle-ai-tycoon";
+import { art, game, listings, screens } from "@/content/idle-ai-tycoon";
 import { apps } from "@/content/products";
 import { site, social, storeLinks } from "@/content/site";
 import { pageNames, productAnchors, routes, type SitePath } from "./routes";
@@ -112,7 +112,7 @@ export function faqPage() {
   };
 }
 
-/** The game's page, with its Google Play listing. No offers or ratings: the page never speaks of prices or purchases. */
+/** The game's page, with its store listings. No offers or ratings: the page never speaks of prices or purchases. */
 export function gamePage() {
   const url = abs(routes.idleAiTycoon);
   return {
@@ -129,10 +129,10 @@ export function gamePage() {
     screenshot: screens.map((screen) => abs(art(screen.file))),
     genre: game.genres,
     applicationCategory: "GameApplication",
-    operatingSystem: "Android",
+    operatingSystem: "Android, iOS",
     inLanguage: "en",
     publisher: organization,
-    installUrl: storeLinks.garageToAgiGooglePlay,
-    sameAs: [storeLinks.garageToAgiGooglePlay],
+    installUrl: listings.map((listing) => listing.href),
+    sameAs: listings.map((listing) => listing.href),
   };
 }

@@ -995,12 +995,29 @@
 
 /* ---------- Install paths: QR code, facts, questions, closing section, install bar ---------- */
 
-/* The listing as a QR code, for visitors on a computer; touch screens have the store button one tap away. */
+/* The listings as QR codes, for visitors on a computer; touch screens have the store buttons one tap away. */
 .qr {
   margin: 0;
   display: flex;
   align-items: center;
   gap: 16px;
+}
+.qrCodes {
+  display: flex;
+  flex: none;
+  gap: 14px;
+}
+.qrItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.qrStore {
+  font: 500 10px/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(250,250,252,0.6);
 }
 .qrCode {
   display: block;
@@ -1134,9 +1151,10 @@
   text-shadow: 0 6px 0 rgba(0,0,0,0.35);
 }
 .downloadInner .lead { max-width: 560px; }
+.downloadButtons { justify-content: center; }
 .downloadInner .qr { margin-top: 6px; text-align: left; }
 
-/* The bar that keeps the store button on screen between the hero and the closing section. */
+/* The bar that keeps the store buttons on screen between the hero and the closing section. */
 .installBar {
   position: fixed;
   left: 50%;
@@ -1145,7 +1163,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  width: min(520px, calc(100% - 24px));
+  width: min(600px, calc(100% - 24px));
   padding: 10px 10px 10px 12px;
   border-radius: 14px;
   background: rgba(26,28,44,0.94);
@@ -1187,6 +1205,11 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .installBar { transform: translate(-50%, 0); transition: opacity .2s; }
+}
+/* Both stores on a narrow screen (a small window on a computer): the icon names the game, the buttons keep the room. */
+@media (max-width: 639px) {
+  .installBar[data-stores="2"] .installText { display: none; }
+  .installBar[data-stores="2"] > a:first-of-type { margin-left: auto; }
 }
 
 @media (max-width: 859px) {

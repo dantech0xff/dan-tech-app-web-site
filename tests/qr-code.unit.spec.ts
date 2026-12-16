@@ -4,8 +4,9 @@ import { qrCode, qrPath } from "../src/lib/qr-code";
 
 // The decode itself is checked in a browser (tests/site.spec.ts): these hold the structure a scanner looks for.
 
-test("the listing fits in version 5 (37 modules)", () => {
+test("both listings fit in version 5 (37 modules)", () => {
   expect(qrCode(storeLinks.garageToAgiGooglePlay)).toHaveLength(37);
+  expect(qrCode(storeLinks.garageToAgiAppStore)).toHaveLength(37);
   expect(qrCode("HELLO")).toHaveLength(21);
 });
 

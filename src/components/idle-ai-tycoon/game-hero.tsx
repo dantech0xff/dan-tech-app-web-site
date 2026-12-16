@@ -2,13 +2,12 @@ import { Icon } from "@/components/icon";
 import { SiteLink } from "@/components/site-link";
 import { StoreButton } from "@/components/store-button";
 import ui from "@/components/ui.module.css";
-import { anchors, facts, game, heroScene, install } from "@/content/idle-ai-tycoon";
-import { storeLinks } from "@/content/site";
+import { anchors, facts, game, heroScene, install, listings } from "@/content/idle-ai-tycoon";
 import { routes } from "@/lib/routes";
 import styles from "./game.module.css";
 import { GameplayVideo } from "./gameplay-video";
-import { GooglePlayQr } from "./google-play-qr";
 import { PixelImage } from "./pixel-image";
+import { StoreQrCodes } from "./store-qr-codes";
 
 export function GameHero() {
   const [titleStart, titleAccent] = game.titleLines;
@@ -36,12 +35,14 @@ export function GameHero() {
             </span>
           </div>
           <div id={install.heroButtonsId} className={ui.buttonRow}>
-            <StoreButton store="googlePlay" href={storeLinks.garageToAgiGooglePlay} />
+            {listings.map(({ store, href }) => (
+              <StoreButton key={store} store={store} href={href} />
+            ))}
             <SiteLink href={routes.idleAiTycoon} anchor={anchors.gameplay} className={`${ui.secondaryButton} ${ui.lift}`}>
               {game.jump} <Icon name="arrow_forward" size={20} className={styles.jumpIcon} />
             </SiteLink>
           </div>
-          <GooglePlayQr />
+          <StoreQrCodes />
         </div>
 
         <div className={styles.heroVisual}>

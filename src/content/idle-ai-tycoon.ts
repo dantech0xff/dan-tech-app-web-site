@@ -5,9 +5,12 @@
  *   Founder Pass, Starter Pack, Server Uptime, Board Seat);
  * - nothing the app lacks yet: content drops (new model families after Layer 16);
  * - no counts that grow with content (minds, achievements, specialists);
- * - it is out on Google Play only: no promise of an iPhone release.
+ * - it is out on Google Play and the App Store: link both listings (`listings`); the install bar alone narrows
+ *   them to the store of the visitor's phone.
  * Playwright tests scan the page and the game's card on the home page for the banned words.
  */
+
+import { storeLinks } from "./site";
 
 const ART = "/assets/idle-ai-tycoon";
 
@@ -24,7 +27,7 @@ export const game = {
     kind: "Idle AI tycoon",
     pitch:
       "A pixel-art idle tycoon about the AI boom: grow a garage startup into the lab that builds AGI, then dive 100 layers into a simulation.",
-    tags: ["ANDROID", "PIXEL ART", "IDLE TYCOON"],
+    tags: ["ANDROID", "iOS", "PIXEL ART"],
     sceneAlt: "Garage to AGI — the pixel-art garage lab",
   },
   /** The headline, one line per row; the second row is the lime one. */
@@ -35,8 +38,8 @@ export const game = {
   genres: ["Idle", "Tycoon", "Simulation"],
   /** The first line is the game's opening story, word for word. */
   lead: "Investors laughed. Your mom lent you the garage. Grow one wrapper app and a rented API into the lab that builds AGI, then dive through a simulation all the way to Layer 100.",
-  /** Shown above the Google Play button. */
-  status: "Out now on Google Play",
+  /** Shown above the store buttons. */
+  status: "Out now on Google Play and the App Store",
   jump: "See how it plays",
   icon: {
     /** The 256px copy is enough for the hero, which shows it at 120px or less. */
@@ -98,12 +101,27 @@ export const facts = [
   { value: "8", label: "models to train in every era" },
 ] as const;
 
-/** The ways to install the game: the QR code for desktop visitors and the bar that follows the visitor down the page. */
-export const install = {
-  qr: {
-    label: "QR code that opens Garage to AGI on Google Play",
-    caption: "On a computer? Point your phone's camera here to open the game on Google Play.",
+/** The game's store listings, in the order every install path shows them. */
+export const listings = [
+  {
+    store: "googlePlay",
+    name: "Google Play",
+    href: storeLinks.garageToAgiGooglePlay,
+    qrLabel: "QR code that opens Garage to AGI on Google Play",
   },
+  {
+    store: "appStore",
+    name: "App Store",
+    href: storeLinks.garageToAgiAppStore,
+    qrLabel: "QR code that opens Garage to AGI on the App Store",
+  },
+] as const;
+
+export type Listing = (typeof listings)[number];
+
+/** The ways to install the game: the QR codes for desktop visitors and the bar that follows the visitor down the page. */
+export const install = {
+  qr: { caption: "On a computer? Point your phone's camera at your store's code to open the game." },
   bar: { name: "Garage to AGI", line: game.status },
   /** Id of the hero's button row: the bar shows once it has scrolled away, and hides again at the closing section. */
   heroButtonsId: "hero-install",
@@ -485,7 +503,7 @@ export const faq: GameQuestion[] = [
   },
   {
     q: "Where can I play it?",
-    a: "On Android 7.0 or later, from Google Play.",
+    a: "On Android 7.0 or later from Google Play, and on iOS 15.0 or later from the App Store.",
   },
   {
     q: "Do I need an account or a connection?",
