@@ -1,15 +1,14 @@
 /*
- * Garage to AGI's terms of service as published on 19 November 2026: sections 1 to 19 of docs/legal/terms-of-service.md
- * in the game's repo (commit c317260), with the owner's blanks filled in (the date; the Privacy Policy link;
- * admin@dantech.app; no postal address, as none is public) and the owner's edits of that day: the text describes the
- * game and its service only, with no word on law, courts or legal matters, so the sections on liability and governing
- * law are left out and the rest are numbered 1 to 17. The terms page renders it with LegalText. To publish a new
- * version, copy the approved text here again, one string per line, and update the date.
+ * Garage to AGI's terms of service as published on 21 December 2026: the text above the line of
+ * docs/legal/terms-of-service.md in the game's repo (commit 05a17ad), word for word, with the publish date. The owner's
+ * rule of 19 November 2026: the text describes the game and its service only, with no word on law, courts or legal
+ * matters, so it has no sections on liability or governing law. The terms page renders it with LegalText. To publish a
+ * new version, copy the approved text here again, one string per line, and update the date here and on the terms page.
  */
 export const garageToAgiTerms = [
   "# Terms of Service: Garage to AGI",
   "",
-  "Last updated: 19 November 2026",
+  "Last updated: 21 December 2026",
   "",
   "## 1. Agreement",
   "",
@@ -50,7 +49,8 @@ export const garageToAgiTerms = [
   "  chips of in-game items may change with game updates or balance settings.",
   "- Chips and items live in your save. If the save is lost or you start a new game, chips from chip packs",
   "  you already received are not delivered again: the game credits each chip pack once. The Starter Pack's",
-  "  chips and hire come once to each game while the store says you own it.",
+  "  chips and hire, and the Founder Pass's chips and recruits, come once to each game while the store says",
+  "  you own them. The chips VC Backing gives at once come once to each game.",
   "- We may change, rebalance or remove virtual items as the game evolves.",
   "",
   "## 6. Purchases",
@@ -60,16 +60,18 @@ export const garageToAgiTerms = [
   "  Play's refund request, or through reportaproblem.apple.com for Apple. We cannot issue store refunds",
   "  ourselves.",
   "- A purchase that the store marks as pending is credited once the store completes it.",
-  "- SHOP → SETTINGS → Restore purchases brings back the Starter Pack, an active VC Backing subscription and,",
-  "  when it is offered, the Founder Pass, as far as the store restores them (section 7).",
+  "- Where an offer shows a \"% OFF\" or a struck-through price, it compares the offer's price with the least the",
+  "  chip packs in the Shop cost at that moment for at least as many chips. An Epic hire counts as 360 chips and a",
+  "  recruit as 60. For VC Backing it is the chips of the first week, with the game opened on each day.",
+  "- SHOP → SETTINGS → Restore purchases brings back the Starter Pack, the Founder Pass and an active VC",
+  "  Backing subscription, as far as the store restores them (section 7).",
   "  Chip packs are used up when they are delivered and are not restored.",
   "",
   "## 7. Subscriptions and passes",
   "",
-  "**VC Backing** (auto-renewing subscription). While it is active, the x2 revenue boost is always on,",
-  "rewarded ad rewards arrive without watching the ad (they still count toward the daily limits), you get",
-  "+200 chips at your first session each day (missed days are not paid later), and time away earns for up to",
-  "16 hours instead of 8 (24 hours if you own the Server Uptime upgrade).",
+  "**VC Backing** (auto-renewing subscription). It gives 2,000 chips at once when it starts (once per game,",
+  "whatever the subscription does later) and, while it is active, 300 chips at your first session each day",
+  "(missed days are not paid later).",
   "",
   "- The billing period (weekly) and the price in your currency are shown in the Shop and on the store's",
   "  purchase sheet before you confirm.",
@@ -78,18 +80,25 @@ export const garageToAgiTerms = [
   "  Payments & subscriptions → Subscriptions, or in the subscription settings of your Apple Account.",
   "  Deleting the game does not cancel it.",
   "- If the store offers you a free trial, you are charged when the trial ends unless you cancel before then.",
-  "- The game checks your subscription with the store. If it cannot check for 72 hours (for example because",
-  "  you stay offline), the benefits pause until it can.",
+  "- The game checks your subscription with the store and pays its chips once the store confirms it. A day",
+  "  you play without an internet connection is not paid.",
   "",
-  "**Founder Pass** (offered with weekend events). A one-time purchase that unlocks the premium lane of every",
-  "event reward track, in the event on when you buy it and in every event after it, for as long as we run",
-  "weekend events. You buy it once; it has no time limit and nothing renews. It also gives 3,000 chips at once",
-  "(once per game, like the Starter Pack's contents). In each event, every reward track tier you reach pays",
-  "its chips twice more and its free recruits a second time, and the last tier of each track one more free",
-  "recruit; tiers you reached earlier in the event that is on when you buy it pay too, and nothing",
-  "is paid for events that already ended. The game checks the pass with the store; if it cannot check for",
-  "72 hours, the premium lane pauses until it can. Restore purchases brings it back on a new phone signed in",
-  "to the same store account (section 6). A refund ends it.",
+  "**Founder Pass.** A one-time purchase: you buy it once, it has no time limit and nothing renews. It gives:",
+  "",
+  "- the x2 revenue boost, always on;",
+  "- the rewards of rewarded ads without watching the ad (they still count toward the daily limits);",
+  "- time away that earns for up to 12 hours instead of 8 (24 hours if you own the Server Uptime upgrade),",
+  "  with the x2 boost;",
+  "- 5,000 chips and 5 free recruits at once (once per game, like the Starter Pack's contents);",
+  "- the premium lane of every event reward track, in the event on when you buy it and in every event after",
+  "  it, for as long as we run weekend events. In each event, every reward track tier you reach pays its chips",
+  "  twice more and its free recruits a second time, and the last tier of each track one more free recruit;",
+  "  tiers you reached earlier in the event that is on when you buy it pay too, and nothing is paid for events",
+  "  that already ended.",
+  "",
+  "The game checks the pass with the store; if it cannot check for 72 hours (for example because you stay",
+  "offline), what the pass gives pauses until it can, and the time away in between is paid then. Restore",
+  "purchases brings it back on a new phone signed in to the same store account (section 6). A refund ends it.",
   "",
   "**Starter Pack.** A one-time offer of 1,500 chips and an Epic hire (or +1 level of that hire if it is",
   "already on your team), shown for 72 hours from the first time you play the game.",
