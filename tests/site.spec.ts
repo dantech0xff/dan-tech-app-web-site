@@ -539,6 +539,33 @@ test("the terms page publishes Garage to AGI's own terms in full", async ({ page
   await expect(page.locator("#garage-to-agi")).toBeInViewport();
 });
 
+test("the terms link the licence an App Store app comes with", async ({ page }) => {
+  await page.goto("/terms/");
+  await expect(page.getByRole("link", { name: "Licensed Application End User License Agreement" })).toHaveAttribute(
+    "href",
+    "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  );
+});
+
+test("the addresses Rutbreak links open on its own words", async ({ page }) => {
+  // The app's Help, Terms and Privacy rows, its store listings and Google Play's account deletion field use these.
+  for (const [address, id, words] of [
+    ["/privacy/#rutbreak", "rutbreak", "Rutbreak works without an account"],
+    ["/privacy/#rutbreak-delete-account", "rutbreak-delete-account", "Settings → Account → Delete account"],
+    ["/terms/#rutbreak", "rutbreak", "New subscribers can try Pro free for 7 days"],
+    ["/faq/#rutbreak", "rutbreak", "How do I cancel Pro?"],
+  ]) {
+    await page.goto("about:blank");
+    await page.goto(address);
+    await expect(page.locator(`#${id}`)).toContainText(words);
+    await scrollSettled(page);
+    await expectSectionBelowHeader(page, id);
+  }
+  // Someone without the app can still ask for their account to be deleted.
+  await page.goto("/privacy/");
+  await expect(page.locator("#rutbreak-delete-account").getByRole("link")).toHaveAttribute("href", "mailto:admin@dantech.app");
+});
+
 test("a missing file is never served from a cache", async ({ request }) => {
   // A new file requested before its deploy is live must not stay "not found" in a CDN or a browser once it exists:
   // the 404 is either not stored (the local preview server) or revalidated on every request (Cloudflare Workers).

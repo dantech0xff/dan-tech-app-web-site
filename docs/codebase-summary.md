@@ -8,8 +8,8 @@
 | `/products/` | `products/page.tsx` | Hero chips + Duoly, Kim Tài, Earlier work sections (`src/components/products/`) |
 | `/about/` | `about/page.tsx` | Statements, four rules, tool list, contact CTA |
 | `/contact/` | `contact/page.tsx` | `ContactForm` (mailto) + channels |
-| `/faq/` | `faq/page.tsx` | `FaqList` accordion fed by `src/content/faq.ts` |
-| `/privacy/`, `/terms/` | `privacy/page.tsx`, `terms/page.tsx` | Clauses rendered by `LegalDocument`; each page ends with Garage to AGI's own text in full (`#garage-to-agi`), word for word from the game repo's `docs/legal/privacy-policy.md` and `docs/legal/terms-of-service.md` (`content/garage-to-agi-privacy.ts`, `content/garage-to-agi-terms.ts`), rendered by `components/legal-text.tsx` from the small Markdown subset `lib/legal-markdown.ts` parses at build time |
+| `/faq/` | `faq/page.tsx` | `FaqList` accordion fed by `src/content/faq.ts`; a group can carry an anchor, as Rutbreak's does (`#rutbreak`, its Help page) |
+| `/privacy/`, `/terms/` | `privacy/page.tsx`, `terms/page.tsx` | Clauses rendered by `LegalDocument`; each page ends with Garage to AGI's own text in full (`#garage-to-agi`), word for word from the game repo's `docs/legal/privacy-policy.md` and `docs/legal/terms-of-service.md` (`content/garage-to-agi-privacy.ts`, `content/garage-to-agi-terms.ts`), rendered by `components/legal-text.tsx` from the small Markdown subset `lib/legal-markdown.ts` parses at build time. Rutbreak has clauses of its own like Duoly's, and shares the studio's general ones; the app and its store listings link them by the anchors in `rutbreakAnchors` (`lib/routes.ts`), and Google Play's account deletion field takes `/privacy/#rutbreak-delete-account` |
 | `/idle-ai-tycoon/` | `idle-ai-tycoon/page.tsx` | Garage to AGI landing page: hero with its facts strip, gameplay, worlds, moments, collect, weekend events, questions, the closing download section (`src/components/idle-ai-tycoon/`), the home page's `NewsletterSection`, and the install bar; `install-bar.tsx` and `gameplay-video.tsx` (the hero's loop and its pause button) are its client components |
 | 404 | `not-found.tsx` | Exported as `out/404.html` |
 | `sitemap.xml`, `robots.txt` | `sitemap.ts`, `robots.ts` | Forced static for the export |
@@ -74,7 +74,7 @@ level M, versions 1 to 6) that `idle-ai-tycoon/store-qr-codes.tsx` runs at build
 - `site.spec.ts` — every page renders without console errors (also with the clock a year past the build);
   per-page share metadata; active nav state; product deep links, same-page links and direct hash visits land
   below the sticky header (including the wrapped mobile header); reduced motion; new pages open at the top;
-  FAQ accordion; contact mailto contents and focus; newsletter fallback; 404 status, and that a miss is never served from a cache. The game page has its own group: share
+  FAQ accordion; the addresses the Rutbreak app links open on its own words; contact mailto contents and focus; newsletter fallback; 404 status, and that a miss is never served from a cache. The game page has its own group: share
   card and sitemap entry, both store links in the hero and closing section, the install bar's visibility, inertness and
   store (one on a phone, both on a computer), the QR codes
   (decoded with Chromium's `BarcodeDetector` where it exists, hidden on touch screens), the questions' answers in the page, no

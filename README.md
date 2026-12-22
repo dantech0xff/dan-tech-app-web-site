@@ -42,7 +42,7 @@ Set it at build time (it is inlined into the static bundle), e.g. in `.env.local
 
 ## Pages
 
-`/` · `/products/` (anchors `#duoly`, `#kim-tai`, `#earlier`) · `/about/` · `/contact/` · `/faq/` · `/privacy/` · `/terms/` · `/idle-ai-tycoon/` (the Garage to AGI game; sections `#screens`, `#gameplay`, `#worlds`, `#moments`, `#collect`, `#events`, `#faq`, `#download`), plus a 404 page, `sitemap.xml`, `robots.txt` and `app-ads.txt`. URLs end with a slash (`trailingSlash: true`).
+`/` · `/products/` (anchors `#duoly`, `#kim-tai`, `#earlier`) · `/about/` · `/contact/` · `/faq/` (`#rutbreak`) · `/privacy/` (`#garage-to-agi`, `#rutbreak`, `#rutbreak-delete-account`) · `/terms/` (`#garage-to-agi`, `#rutbreak`) · `/idle-ai-tycoon/` (the Garage to AGI game; sections `#screens`, `#gameplay`, `#worlds`, `#moments`, `#collect`, `#events`, `#faq`, `#download`), plus a 404 page, `sitemap.xml`, `robots.txt` and `app-ads.txt`. URLs end with a slash (`trailingSlash: true`).
 
 The game page is in the sitemap and has a card on the home page, but it is not in the header, footer or Products page. It says "Out now on Google Play and the App Store" and links both listings from the hero and the closing download section; an install bar that follows the visitor in between shows the store of the visitor's phone (both on a computer). On a computer the page also shows each listing as a QR code (encoded at build time by `src/lib/qr-code.ts`, no dependency). Rules for its copy, which its home card follows too, are in [docs/design-guidelines.md](docs/design-guidelines.md#garage-to-agi-page-idle-ai-tycoon).
 

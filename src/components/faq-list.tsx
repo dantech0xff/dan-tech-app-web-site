@@ -12,7 +12,7 @@ export function FaqList() {
   return (
     <section className={styles.groups}>
       {faqGroups.map((group) => (
-        <div key={group.key} className={styles.group}>
+        <div key={group.key} id={group.id} className={styles.group}>
           <div className={styles.groupName}>{group.name}</div>
           <div className={styles.items}>
             {group.items.map((item, index) => {

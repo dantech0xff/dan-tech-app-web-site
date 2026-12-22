@@ -31,6 +31,17 @@ export const productAnchors = {
   earlier: "earlier",
 } as const;
 
+/**
+ * Rutbreak's own words on the privacy, terms and FAQ pages. The app and its store listings link these addresses, so an
+ * anchor stays once the app is out.
+ */
+export const rutbreakAnchors = {
+  /** Its first clause on /privacy/ and /terms/, and its questions on /faq/. */
+  start: "rutbreak",
+  /** How to delete an account, on /privacy/: the address Google Play asks for. */
+  deleteAccount: "rutbreak-delete-account",
+} as const;
+
 /** Compares paths regardless of a trailing slash ("/about" equals "/about/"). */
 export function isSamePath(a: string, b: string): boolean {
   const strip = (path: string) => (path.length > 1 ? path.replace(/\/+$/, "") : path);

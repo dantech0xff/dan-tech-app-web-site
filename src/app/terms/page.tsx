@@ -7,7 +7,7 @@ import { garageToAgiTerms } from "@/content/garage-to-agi-terms";
 import { pageDescriptions } from "@/content/pages";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
-import { routes } from "@/lib/routes";
+import { routes, rutbreakAnchors } from "@/lib/routes";
 import { breadcrumbs } from "@/lib/structured-data";
 
 export const metadata: Metadata = pageMetadata({
@@ -16,20 +16,30 @@ export const metadata: Metadata = pageMetadata({
   path: routes.terms,
 });
 
-// The apps link this page as their Terms of Use (Duoly in Love's and Garage to AGI's paywalls and settings), so each
-// app's clauses follow what that app does today. Garage to AGI's terms are published whole, word for word as its owner
+// The apps link this page as their Terms of Use (Duoly in Love's, Garage to AGI's and Rutbreak's paywalls and settings),
+// so each app's clauses follow what that app does today. Garage to AGI's terms are published whole, word for word as its owner
 // approved them (src/content/garage-to-agi-terms.ts), at the end of the page. The owner's rule for these terms: they
 // describe the apps and their service only, with no word on law, courts or legal matters (a test checks the page).
 
 /** Anchor of Garage to AGI's own terms, for links from the game. */
 const GAME_TERMS_ID = "garage-to-agi";
 
+/** The licence an App Store app comes with; App Review looks for a link to it from an app that sells a subscription. */
+const APPLE_LICENCE = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/";
+
 const CLAUSES: LegalClause[] = [
   {
     title: "Agreement",
     body: [
       "These terms are an agreement between you and Dan Tech Indiv. (“Dan Tech”, “we”), the independent studio of Danh Tran (Trần Hữu Danh) in Vietnam. They cover dantech.app and every app we publish on Google Play and the Apple App Store. By using the website, or by installing or using one of our apps, you accept them; if you do not accept them, do not use them.",
-      "The terms of the store you downloaded an app from apply as well. For an app from the Apple App Store, Apple’s Licensed Application End User License Agreement also applies, and these terms add that app’s own rules. Clauses named after one app apply to that app only; the others apply to every app, except Garage to AGI, whose own terms follow at the end of this page.",
+      <>
+        The terms of the store you downloaded an app from apply as well. For an app from the Apple App Store, Apple’s{" "}
+        <a href={APPLE_LICENCE} target="_blank" rel="noopener">
+          Licensed Application End User License Agreement
+        </a>{" "}
+        also applies, and these terms add that app’s own rules. Clauses named after one app apply to that app only; the
+        others apply to every app, except Garage to AGI, whose own terms follow at the end of this page.
+      </>,
     ],
   },
   {
@@ -96,12 +106,25 @@ const CLAUSES: LegalClause[] = [
     body: "Prices in Kim Tài are reference prices listed per provider, shown with their source and update time when available. They are not transaction quotes, and nothing in the app is investment advice. Kim Tài does not buy or sell gold.",
   },
   {
+    id: rutbreakAnchors.start,
+    title: "Rutbreak: Free and Pro",
+    body: [
+      "Rutbreak helps you fix what you keep repeating, one small move a day. You can use it free with no time limit: one daily move, Fix, your streak and your 30-day path. Rutbreak Pro is a monthly or yearly subscription that gives you three daily moves, the reset day, the coach and the weekly review. If Pro ends, your path, streak and rules stay; moves 2 and 3 pause, and you pick the one move that keeps running.",
+      "New subscribers can try Pro free for 7 days, once per store account. Unless you cancel at least 24 hours before the trial ends, the plan you picked starts and the store charges you. If you buy a subscription during a free trial, the unused part of the trial may end.",
+      "Rutbreak may show a one-time offer, such as a lower price for your first year. The offer price covers the first period only; after it, the plan renews at its regular price. Cancel in your store, or start from Settings → Plan in the app, which takes you there. Deleting the app or your Rutbreak account does not cancel Pro.",
+    ],
+  },
+  {
+    title: "Rutbreak: the coach",
+    body: "The coach’s answers are written by an AI model. They can be wrong, and they are not professional advice of any kind, be it medical, psychological or financial. Use your own judgement. If you are struggling, talk to someone you trust or a professional; if you are in danger, call your local emergency number. If the coach writes something wrong or hurtful, tap Report next to its words.",
+  },
+  {
     title: "Fair play and acceptable use",
     body: "Do not reverse-engineer, resell or interfere with the apps or their services, or try to reach another user’s data. Do not use cheats, bots, modified versions of an app, or tools that change its memory, time or network traffic to gain rewards, items or ranks; do not exploit bugs (report them to us instead), and do not abuse refunds or chargebacks to keep what you bought. If you break these rules we may withhold what was gained that way and suspend your access to online features or to the app.",
   },
   {
     title: "Intellectual property",
-    body: "Dan Tech, Duoly in Love, Kim Tài, Garage to AGI, 1010! and their logos, art, music, text, designs and code belong to Dan Tech Indiv. or its licensors. Third-party names are the property of their owners; the licences of third-party parts, such as fonts, are listed inside each app.",
+    body: "Dan Tech, Duoly in Love, Kim Tài, Garage to AGI, 1010!, Rutbreak and their logos, art, music, text, designs and code belong to Dan Tech Indiv. or its licensors. Third-party names are the property of their owners; the licences of third-party parts, such as fonts, are listed inside each app.",
   },
   {
     title: "Changes and availability",
@@ -135,7 +158,7 @@ export default function TermsPage() {
       <JsonLd data={breadcrumbs(routes.terms)} />
       <LegalDocument
         title="Terms of Service"
-        effective="21 December 2026"
+        effective="22 December 2026"
         clauses={CLAUSES}
         appendix={<LegalText id={GAME_TERMS_ID} source={garageToAgiTerms} />}
         seeAlso={
