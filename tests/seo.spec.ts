@@ -49,6 +49,16 @@ test("app-ads.txt is plain text at the site root and holds valid AdMob lines", a
   }
 });
 
+test("the two app link files are JSON at their own address", async ({ request }) => {
+  // Google and Apple follow no redirect here, and take nothing but JSON.
+  for (const file of ["assetlinks.json", "apple-app-site-association"]) {
+    const response = await request.get(`/.well-known/${file}`, { maxRedirects: 0 });
+    expect(response.status(), file).toBe(200);
+    expect(response.headers()["content-type"], file).toMatch(/^application\/json/i);
+    expect(await response.json(), file).toBeTruthy();
+  }
+});
+
 test("llms.txt is UTF-8 text and every link to this site resolves", async ({ request }) => {
   const response = await request.get("/llms.txt");
   expect(response.status()).toBe(200);

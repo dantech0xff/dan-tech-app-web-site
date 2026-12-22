@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["CTSG43U4D8.com.creative.amorai"],
+        "components": [
+          { "/": "/duoly", "comment": "The address in an invitation to pair, sent from Duoly in Love" },
+          { "/": "/duoly/", "comment": "The same address with a trailing slash" }
+        ]
+      }
+    ]
+  }
+}

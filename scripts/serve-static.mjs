@@ -5,7 +5,7 @@
 import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
 import { createServer } from "node:http";
-import { extname, join, resolve, sep } from "node:path";
+import { basename, extname, join, resolve, sep } from "node:path";
 
 const root = resolve(process.argv[2] ?? "out");
 const port = Number(process.env.PORT ?? 4311);
@@ -28,6 +28,9 @@ const CONTENT_TYPES = {
   ".mp4": "video/mp4",
 };
 
+/** Files whose name says nothing about what they hold; production gets these from public/_headers. */
+const CONTENT_TYPES_BY_NAME = { "apple-app-site-association": "application/json" };
+
 async function isFile(path) {
   try {
     return (await stat(path)).isFile();
@@ -45,7 +48,9 @@ function toFsPath(pathname) {
 function sendFile(response, status, file) {
   const stream = createReadStream(file);
   stream.on("open", () => {
-    const headers = { "Content-Type": CONTENT_TYPES[extname(file)] ?? "application/octet-stream" };
+    const headers = {
+      "Content-Type": CONTENT_TYPES_BY_NAME[basename(file)] ?? CONTENT_TYPES[extname(file)] ?? "application/octet-stream",
+    };
     // A miss is never cached (production revalidates it on every request).
     if (status === 404) headers["Cache-Control"] = "no-store";
     response.writeHead(status, headers);

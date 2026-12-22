@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.creative.lovedays",
+      "sha256_cert_fingerprints": ["49:D5:CD:72:04:51:36:62:49:8E:CF:4A:1D:FA:82:ED:73:4F:DC:E4:C7:E5:98:CF:CC:90:8F:BA:5D:55:3E:23"]
+    }
+  }
+]

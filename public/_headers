@@ -16,3 +16,7 @@
 
 /app-ads.txt
   Content-Type: text/plain; charset=utf-8
+
+# iOS reads this file only as JSON, and its name has no extension for the host to tell that from.
+/.well-known/apple-app-site-association
+  Content-Type: application/json

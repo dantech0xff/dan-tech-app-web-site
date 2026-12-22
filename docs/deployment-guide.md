@@ -48,6 +48,7 @@ npm run build && npx wrangler deploy
 | Responses are compressed (Brotli or gzip). | Cloudflare, by itself |
 | A video answers a `Range` request with `206 Partial Content` (Safari plays no video without it). The static assets alone send the whole file with 200, so the script fetches the file from the `ASSETS` binding and cuts the range (`worker/byte-range.ts`, tested by `tests/byte-range.unit.spec.ts`). | `main` and `run_worker_first` in `wrangler.jsonc` |
 | `www.dantech.app/…` redirects to `https://dantech.app/…` with a 301, query string kept. | A Cloudflare Redirect Rule, which runs before the Worker |
+| `/.well-known/apple-app-site-association` goes out as `application/json`; its name has no extension for the host to tell that from, and iOS takes nothing else. | `public/_headers` |
 
 `npm run build` copies `_redirects` and `_headers` into `out/`; Cloudflare reads them at deploy and never serves them.
 
@@ -102,6 +103,19 @@ Google AdMob looks, starting from the developer website in each app's store list
 website; App Store: the marketing URL). After a deploy, AdMob (Apps, app-ads.txt) can take up to a day to report the file
 as found. If it still reports it missing after that, check that no Cloudflare rule (bot fight mode, a WAF or Access rule)
 challenges or blocks that URL.
+
+## App links
+
+`https://dantech.app/duoly`, the address in a Duoly invitation, opens the app on a phone that has it. The page itself is a
+Worker of the app's own repository, but the phones ask the domain, so the two files that allow it live here:
+
+| File | Read by | Says |
+| --- | --- | --- |
+| `public/.well-known/assetlinks.json` | Android, when the app is installed or updated | the package `com.creative.lovedays` and the SHA-256 of the certificate Google Play signs it with (Play Console, App integrity, App signing key certificate) |
+| `public/.well-known/apple-app-site-association` | iOS, through Apple's CDN, when the app is installed or updated and about once a week after | the app id (team and bundle id) and the paths `/duoly` and `/duoly/` |
+
+Both must answer 200 with JSON and no redirect. Publish a change here before the app version that needs it: Apple's CDN can
+keep the old answer for a day. Another app that wants links on this domain adds its own entry to each file.
 
 ## Domain and metadata
 
