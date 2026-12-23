@@ -1,6 +1,6 @@
 /*
- * Garage to AGI's terms of service as published on 21 December 2026: the text above the line of
- * docs/legal/terms-of-service.md in the game's repo (commit 05a17ad), word for word, with the publish date. The owner's
+ * Garage to AGI's terms of service as published on 23 December 2026: the text above the line of
+ * docs/legal/terms-of-service.md in the game's repo (commit 95a0456), word for word, with the publish date. The owner's
  * rule of 19 November 2026: the text describes the game and its service only, with no word on law, courts or legal
  * matters, so it has no sections on liability or governing law. The terms page renders it with LegalText. To publish a
  * new version, copy the approved text here again, one string per line, and update the date here and on the terms page.
@@ -8,7 +8,7 @@
 export const garageToAgiTerms = [
   "# Terms of Service: Garage to AGI",
   "",
-  "Last updated: 21 December 2026",
+  "Last updated: 23 December 2026",
   "",
   "## 1. Agreement",
   "",
@@ -90,6 +90,8 @@ export const garageToAgiTerms = [
   "- time away that earns for up to 12 hours instead of 8 (24 hours if you own the Server Uptime upgrade),",
   "  with the x2 boost;",
   "- 5,000 chips and 5 free recruits at once (once per game, like the Starter Pack's contents);",
+  "- the daily reward twice without an ad, and 15 minutes of revenue at once each time you release a model",
+  "  (LAUNCH PARTY);",
   "- the premium lane of every event reward track, in the event on when you buy it and in every event after",
   "  it, for as long as we run weekend events. In each event, every reward track tier you reach pays its chips",
   "  twice more and its free recruits a second time, and the last tier of each track one more free recruit;",
@@ -118,8 +120,9 @@ export const garageToAgiTerms = [
   "",
   "Ads are optional. A reward is granted only after the ad network confirms that you finished the ad. Most ad",
   "rewards have a daily limit, shown in the game as the number left today. We cannot guarantee that an ad is",
-  "always available. Ad rewards are never chips (a free recruit from an ad follows the Job Fair's rules, so",
-  "a duplicate specialist still refunds 30 chips).",
+  "always available. An ad pays chips in one case only: it doubles a daily reward, and on some days that reward",
+  "is chips. A free recruit from an ad follows the Job Fair's rules, so a duplicate specialist still refunds",
+  "30 chips.",
   "",
   "## 10. Fair play",
   "",

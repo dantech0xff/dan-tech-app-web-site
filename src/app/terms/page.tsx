@@ -158,7 +158,7 @@ export default function TermsPage() {
       <JsonLd data={breadcrumbs(routes.terms)} />
       <LegalDocument
         title="Terms of Service"
-        effective="22 December 2026"
+        effective="23 December 2026"
         clauses={CLAUSES}
         appendix={<LegalText id={GAME_TERMS_ID} source={garageToAgiTerms} />}
         seeAlso={
