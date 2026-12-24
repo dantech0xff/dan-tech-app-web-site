@@ -1,5 +1,7 @@
+import { readdirSync } from "node:fs";
+import { join } from "node:path";
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
-import { routes } from "../src/lib/routes";
+import { routes, unlistedRoutes } from "../src/lib/routes";
 
 // Search-engine basics, checked on every page the sitemap lists, so a new route is covered as soon as it is added.
 
@@ -27,6 +29,33 @@ test("the sitemap lists every route once, as the canonical address", async ({ re
   const urls = await sitemapUrls(request);
   expect(urls).toEqual([...new Set(urls)]);
   expect([...urls].sort()).toEqual(Object.values(routes).map((path) => ORIGIN + path).sort());
+});
+
+test("every page of the app is in `routes`, or in `unlistedRoutes` when it is left out on purpose", () => {
+  const app = join(__dirname, "..", "src", "app");
+  const pages = readdirSync(app, { recursive: true, encoding: "utf8" })
+    .filter((file) => /(^|[\\/])page\.tsx$/.test(file))
+    .map((file) => `/${file.replaceAll("\\", "/").replace(/page\.tsx$/, "")}`);
+  expect(pages.sort()).toEqual([...Object.values(routes), ...Object.values(unlistedRoutes)].sort());
+});
+
+test("an unlisted page answers, says noindex, and no list or page of the site names it", async ({ page, request }) => {
+  const listed = await sitemapUrls(request);
+  const llms = await (await request.get("/llms.txt")).text();
+  const robots = await (await request.get("/robots.txt")).text();
+  const listedPages = await Promise.all(listed.map(async (url) => ({ url, html: await (await request.get(pathOf(url))).text() })));
+  for (const path of Object.values(unlistedRoutes)) {
+    expect((await request.get(path)).status(), `${path} should answer 200`).toBe(200);
+    await page.goto(path);
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(1);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /\bnoindex\b/);
+    const bare = path.replace(/\/$/, "");
+    expect(listed).not.toContain(ORIGIN + path);
+    expect(llms).not.toContain(bare);
+    // A crawler kept out by robots.txt would never read the noindex, nor a chat app the share card.
+    expect(robots).not.toContain(bare);
+    for (const { url, html } of listedPages) expect(html.includes(bare), `${url} names ${bare}`).toBe(false);
+  }
 });
 
 test("robots.txt lets search engines in and names the sitemap", async ({ request }) => {

@@ -75,6 +75,30 @@ Code: `src/app/idle-ai-tycoon/`, `src/components/idle-ai-tycoon/` (one CSS modul
   `next/font`: in this static export that preloaded the font on every page, home included. The host caches `/fonts/` as
   immutable (`public/_headers`), so a replacement file needs a new name.
 
+## Invite page (`/idle-ai-tycoon/invite/`)
+
+The page a Garage to AGI invite link opens, added 2026-12-24 from the owner's drawing (390×844, one phone for Android and
+one for iPhone). Code: `src/app/idle-ai-tycoon/invite/`, `src/components/idle-ai-tycoon-invite/`, words in
+`src/content/garage-to-agi-invite.ts`, the code and its links in `src/lib/invite.ts`.
+
+- **Look.** The drawing's sizes, colours and order are kept in px. The palette and Jersey 10 come from `.page` in
+  `game.module.css`, which this page's `<main>` also carries. The slim "dantech.app" bar takes the place of the site's
+  header and links home, and there is no footer: the CSS hides both while the page shows (`body:has(.page)`). A browser
+  without `:has()` (iOS before 15.4) shows them.
+- **Copy rules (owner).** Unlike the game page, this one names the chips: 300 to each player. They are paid when the
+  friend sells their first startup, never for the install, and the page says so once. No "free", no price, no promise of
+  real money, few words. A test scans for them.
+- **The code.** Six hex digits in every address; on the screen a to f are the symbols `# % * $ & @`, shown three and three
+  (`38a4f1` is `38# 4@1`), as in the game. A missing or bad code gives the same page with plain store links, and no error.
+- **By device.** Android: one button, then the code with a small PLAY WITH THE CODE for somebody who has the game already.
+  iPhone and iPad: two steps, then the code. A computer: both stores, the code, and a QR code of the invite's address.
+  Store links open in the same tab, so the page is still in front when an iPhone's visitor comes back for step 2.
+- **Before the script runs.** The static HTML holds both plain store links. Where scripts are on they stay unseen, with
+  their room kept, until the page knows the device and the code, so nothing jumps and nobody taps a link that lacks the
+  code; after 3 seconds they show anyway. Without JavaScript they show by themselves too.
+- **Share card.** The game's picture with a title and a line of its own. The page names no canonical address and no
+  `og:url`: an app that opened either would lose the code.
+
 ## Tokens (`src/app/globals.css`)
 
 | Token | Value | Use |
@@ -143,6 +167,7 @@ Global utility classes, all disabled under `prefers-reduced-motion: reduce`:
 | `dantech-mark.png`, `duoly-icon.png`, `kbc.png`, `woody.png`, `katsu.png` | Design project (exact files) |
 | `share/site.jpg`, `share/idle-ai-tycoon.png` | Share cards, 1200×630, rendered from `scripts/share-images/*.html` by `npm run share-images`. The studio's is the home hero tightened for a card (a JPEG, 115 KB, because of its gradients and screenshots); the game's is the title in Jersey 10 over the garage scene at x10 with the app icon at x6 (a PNG, to keep the pixel art sharp). Both stay under 300 KB, which some apps (WhatsApp) still ask for. |
 | `idle-ai-tycoon/*` | Exact files from the game repo (`assets/images/{eras,crew,products,ui}/`), renamed to kebab-case: scenes `s_scene_garage` → `scene-garage`, `s_hq_hyper` → `scene-hyperscale`, `s_hq_orbit` → `scene-orbital`, `s_hq_dyson` → `scene-dyson`, `s_scene_glitch` → `scene-simulation`, `s_agi_street` → `scene-agi-street`; events `s_event_{hackathon,benchmark,shortage,launch,tet,halloween}` → `event-{hackathon,benchmark,gpu-shortage,launch-week,tet,halloween}`; crew `c_<name>` → `crew-<name>` (`c_founder_gold` → `crew-founder-gold`) and `t_founder_{hyper,orbit,dyson}` → `crew-founder-{hyperscale,orbital,dyson}`; minds `i_brain` → `mind-pebble`, `brain_{boulder,comet,pulsar}` → `mind-*`, `brain_sim` → `mind-layer`; products `p_<name>` → `product-<name>`; icons `i_{garage,gpu,team,cred,warn,sparkle}` → `icon-*`; `s_viral` → `art-viral-post`, `s_offline` → `art-offline`. The app icon is `docs/store/icon/google-play/icon-512-jackpot-agi.png` as `icon-512.png`, and `icon-256.png` is that file halved. The owner holds every right to the art, marketing use included (`docs/legal/art-provenance.md` in that repo). |
+| `idle-ai-tycoon/invite-you.png`, `invite-friend.png`, `invite-chips.png` | The two founders and the pile of chips of the invite page, from the owner's approved drawing. Pixel art enlarged with hard edges (192×192, 192×192, 200×140), shown at 112, 112 and 80px wide. |
 | `1010-icon.png` | The 1010! game repo's `Assets/Block Puzzle/Images/1010-app-icon-512x512.png` (the App Store icon), halved to 256px. |
 | `1010-screen-board.png` | The in-phone screen of the owner's Google Play screenshot "10×10. NO TIMER." (1080×1920): its status bar painted over with the screen colour `#1C1C1C` (the mockup draws its own), cut just above the pieces in the trays, the empty trays extended down to the card phone's aspect, 428×954. Replace it with a real capture of the game when there is one. |
 | `kimtai-icon.png` | Pixel-identical original from `kim-tai-landing-page/public/icons/kim-tai-pwa-512.png` (the design copy exceeded the 256 KiB DesignSync download cap) |
