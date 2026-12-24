@@ -9,7 +9,7 @@ export const invite = {
   title: "A friend invites you to Garage to AGI",
   description: "Build AI in a garage. Sell your first startup and you both get 300 chips.",
   heading: "A friend invites you",
-  reward: { amount: "+300 chips", each: "each", when: "Paid when you sell your first startup in the game." },
+  reward: { amount: "+300 chips", each: "each", when: "Paid when you sell your first startup in Garage to AGI." },
   pictures: {
     you: "You, a founder in an orange hoodie",
     chips: "A pile of chips",

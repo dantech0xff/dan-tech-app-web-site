@@ -156,7 +156,7 @@ test("a link pasted in a chat shows the invite's title, line and the game's pict
 test("says once what the reward is for, and nothing of a price or real money", async ({ page }) => {
   await page.goto(WITH_CODE);
   const main = page.locator("main");
-  await expect(main.getByText("Paid when you sell your first startup in the game.")).toHaveCount(1);
+  await expect(main.getByText("Paid when you sell your first startup in Garage to AGI.")).toHaveCount(1);
   const words = [
     await main.innerText(),
     await page.title(),
