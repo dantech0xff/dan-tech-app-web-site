@@ -176,7 +176,7 @@ export default function PrivacyPage() {
       <JsonLd data={breadcrumbs(routes.privacy)} />
       <LegalDocument
         title="Privacy Policy"
-        effective="22 December 2026"
+        effective="24 December 2026"
         clauses={CLAUSES}
         appendix={<LegalText id={GAME_POLICY_ID} source={garageToAgiPrivacy} />}
         seeAlso={
