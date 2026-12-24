@@ -12,9 +12,9 @@ import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
   ...unlistedPageMetadata({ title: invite.title, description: invite.description, image: game.shareImage }),
-  // The address holds the player's code: no request made from this page passes it on.
+  // The address holds the player's code: a tap on a store's button does not tell the store that address.
   referrer: "no-referrer",
-  // A code of digits only ("384 921") is not a phone number to call.
+  // Nothing here is a phone number to call, least of all a code's digits.
   formatDetection: { telephone: false },
 };
 

@@ -5,10 +5,10 @@ import { qrCode } from "../src/lib/qr-code";
 
 // The invite link's code and the links built from it: no browser page needed.
 
-test("a code is six hex digits, in either case, wherever it stands in the query", () => {
+test("a code is six hex digits with a letter among them, in either case, wherever it stands in the query", () => {
   expect(inviteCode("?c=38a4f1")).toBe("38a4f1");
   expect(inviteCode("?c=38A4F1")).toBe("38a4f1");
-  expect(inviteCode("?fbclid=x&c=000000")).toBe("000000");
+  expect(inviteCode("?fbclid=x&c=00000f")).toBe("00000f");
 });
 
 test("anything else counts as no code", () => {
@@ -20,6 +20,8 @@ test("anything else counts as no code", () => {
     "?c=38a4f",
     "?c=38a4f12",
     "?c=38g4f1",
+    // The game gives no code without a letter, and takes none.
+    "?c=384921",
     "?c=38a4f1%20",
     "?c=%0a38a4f1",
     "?c=38a4f1%0a",

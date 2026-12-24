@@ -121,21 +121,35 @@ test("the plain links show by themselves when the script never arrives, with red
   }
 });
 
-test("the code stays in the browser: no request carries it, and nothing is stored", async ({ page, context, baseURL }) => {
-  const requests: { url: string; referer?: string }[] = [];
-  page.on("request", (request) => requests.push({ url: request.url(), referer: request.headers()["referer"] }));
+test("the code reaches no other host but in the Google Play link itself, and nothing is stored", async ({ page, context, baseURL }) => {
+  const requests: string[] = [];
+  page.on("request", (request) => requests.push(request.url()));
   await page.goto(WITH_CODE);
   await expect(page.getByText("38# 4@1", { exact: true })).toBeVisible();
   await page.waitForLoadState("networkidle");
 
   // The page's own address is the only one with the code, and every file comes from the site itself.
-  expect(requests.filter(({ url }) => url.includes("38a4f1")).map(({ url }) => url)).toEqual([baseURL + WITH_CODE]);
+  expect(requests.filter((url) => url.includes("38a4f1"))).toEqual([baseURL + WITH_CODE]);
   expect(requests.length).toBeGreaterThan(5);
-  for (const { url } of requests) expect(url.startsWith(`${baseURL}/`), url).toBe(true);
-  // Not to the stores either, when the visitor taps on.
-  await expect(page.locator('meta[name="referrer"]')).toHaveAttribute("content", "no-referrer");
+  for (const url of requests) expect(url.startsWith(`${baseURL}/`), url).toBe(true);
   expect(await context.cookies()).toEqual([]);
   expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
+});
+
+test("a store that a visitor goes on to is not told the page's address", async ({ browser, baseURL }) => {
+  // A computer's page has both stores.
+  const context = await browser.newContext({ userAgent: MAC, baseURL });
+  const page = await context.newPage();
+  await context.route(/^https:\/\/(play\.google|apps\.apple)\.com\//, (route) => route.fulfill({ body: "store" }));
+  for (const [name, host] of [["App Store", "https://apps.apple.com/"], ["Google Play", "https://play.google.com/"]]) {
+    await page.goto(WITH_CODE);
+    const [request] = await Promise.all([
+      context.waitForEvent("request", (request) => request.url().startsWith(host)),
+      page.getByRole("link", { name }).click(),
+    ]);
+    expect((await request.allHeaders())["referer"], name).toBeUndefined();
+  }
+  await context.close();
 });
 
 test("a link pasted in a chat shows the invite's title, line and the game's picture", async ({ page, request }) => {

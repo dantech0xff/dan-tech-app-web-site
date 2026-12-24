@@ -1,7 +1,8 @@
 /*
  * QR Code encoder (ISO/IEC 18004), byte mode at error correction level M, versions 1 to 6: enough for a store URL
- * (up to 106 bytes) without the version-information blocks that versions 7+ need. Runs at build time only, so the
- * page ships a finished SVG and no script. Follows the structure of Project Nayuki's reference encoder.
+ * (up to 106 bytes) without the version-information blocks that versions 7+ need. Runs at build time, so a
+ * page ships a finished SVG and no script; only the invite page runs it in the browser, where its code is known.
+ * Follows the structure of Project Nayuki's reference encoder.
  */
 
 /** Level M per version: error-correction codewords per block and the number of blocks (all blocks equal up to v6). */

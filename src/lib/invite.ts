@@ -3,16 +3,16 @@ import { unlistedRoutes } from "./routes";
 
 /*
  * The invite link of Garage to AGI, https://dantech.app/idle-ai-tycoon/invite/?c=38a4f1: how its code is read and
- * shown, and the links the page builds from it. A code is six hex digits everywhere (address, store referrer, app
- * link); only the screen, here and in the game, shows its letters as symbols.
+ * shown, and the links the page builds from it. A code is six hex digits, one of them a letter at least, everywhere
+ * (address, store referrer, app link); only the screen, here and in the game, shows its letters as symbols.
  */
 
 const SYMBOLS: Record<string, string> = { a: "#", b: "%", c: "*", d: "$", e: "&", f: "@" };
 
-/** The code in a page's query (`location.search`), in lower case; null when there is none or it is not six hex digits. */
+/** The code in a page's query (`location.search`), in lower case; null when there is none or the game would not take it. */
 export function inviteCode(search: string): string | null {
   const code = new URLSearchParams(search).get("c") ?? "";
-  return /^[0-9a-f]{6}$/i.test(code) ? code.toLowerCase() : null;
+  return /^(?=.*[a-f])[0-9a-f]{6}$/i.test(code) ? code.toLowerCase() : null;
 }
 
 /** The code as a player reads it: 38a4f1 is "38# 4@1". */
