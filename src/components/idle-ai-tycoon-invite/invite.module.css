@@ -1,0 +1,141 @@
+/*
+ * The page a Garage to AGI invite link opens, as the owner's drawing has it (390x844): its sizes are the drawing's,
+ * in px. The palette (--g-*) and the pixel font come from .page in idle-ai-tycoon/game.module.css, which the page's
+ * <main> also carries.
+ */
+
+.page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding-bottom: calc(32px + env(safe-area-inset-bottom));
+  background: var(--g-ink);
+  color: var(--g-snow);
+  font: 400 24px/1 var(--font-pixel);
+  text-align: center;
+}
+.page h1, .page h2, .page p { margin: 0; font-weight: 400; }
+
+/* The drawing has one slim bar instead of the site's header, and no footer. */
+body:has(.page) > header, body:has(.page) > footer { display: none; }
+
+.siteBar {
+  align-self: stretch;
+  padding: 12px 0;
+  background: var(--g-panel);
+  color: var(--g-mist);
+  font-size: 22px;
+}
+.siteBar:hover { color: var(--g-snow); }
+
+/* ---------- The two founders and the reward ---------- */
+
+.scene {
+  align-self: stretch;
+  margin-top: -22px;
+  padding-top: 26px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  background: var(--g-plum);
+  border-bottom: 6px solid var(--g-gold);
+}
+.face { width: 112px; height: 112px; }
+.chips { width: 80px; height: 56px; }
+
+/* 42px from a 390px screen up; on a narrower one it shrinks to stay on one line. */
+.heading {
+  font-size: clamp(30px, 10.8vw, 42px);
+  text-transform: uppercase;
+}
+
+.reward {
+  margin-top: -10px;
+  padding: 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.amount {
+  color: var(--g-cyan);
+  font-size: 48px;
+  text-transform: uppercase;
+}
+.each { color: var(--g-snow); font-size: 30px; }
+.when { color: var(--g-mist); font-size: 20px; text-wrap: balance; }
+
+/* ---------- What to do next ---------- */
+
+.actions {
+  width: min(100% - 32px, 330px);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.step { display: flex; flex-direction: column; gap: 8px; }
+.label { color: var(--g-mist); font-size: 22px; text-transform: uppercase; }
+.line { color: var(--g-mist); }
+
+.mainButton {
+  display: block;
+  padding: 12px 0;
+  border-top: 3px solid var(--g-lime);
+  border-bottom: 4px solid #257179;
+  background: var(--g-green);
+  color: var(--g-ink);
+  font-size: 32px;
+  text-transform: uppercase;
+}
+.mainButton:hover { background: #45C873; color: var(--g-ink); }
+
+.codeWithButton { display: flex; flex-direction: column; gap: 8px; }
+.smallButton {
+  padding: 10px 0;
+  border: 2px solid var(--g-indigo);
+  color: var(--g-snow);
+  text-transform: uppercase;
+}
+.smallButton:hover { background: var(--g-night); color: var(--g-snow); }
+
+.siteBar:focus-visible, .mainButton:focus-visible, .smallButton:focus-visible {
+  outline: 3px solid var(--g-snow);
+  outline-offset: 3px;
+}
+.siteBar:focus-visible { outline-offset: -3px; }
+
+.panel {
+  padding: 12px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 2px solid var(--g-indigo);
+  background: var(--g-night);
+}
+.panelLabel { color: var(--g-mist); font-size: 20px; text-transform: uppercase; }
+.code { color: var(--g-gold); font-size: 60px; white-space: nowrap; }
+
+/* A computer: the two stores, and the code and its QR code, side by side where there is room. */
+.pair { display: grid; gap: 12px; }
+@media (min-width: 760px) {
+  .actions:has(.pair) { width: 680px; }
+  .pair { grid-template-columns: 1fr 1fr; gap: 20px; }
+}
+
+/*
+ * The plain store links of the static HTML, before the script knows the device and the code: they keep their room
+ * unseen, and show by themselves if the script has not run within 3 seconds. Without JavaScript they show at once.
+ * !important, because the site's reduced-motion rule switches every animation off, and this one moves nothing.
+ */
+@media (scripting: enabled) {
+  .actions[data-waiting] {
+    visibility: hidden;
+    animation: showPlainLinks 0s 3s forwards !important;
+  }
+}
+@keyframes showPlainLinks { to { visibility: visible; } }

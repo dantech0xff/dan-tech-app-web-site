@@ -41,7 +41,7 @@ npm run build && npx wrangler deploy
 | Behaviour | Set by |
 | --- | --- |
 | A folder URL serves its `index.html`; `/about/index.html` redirects to `/about/` (307). | `html_handling: "auto-trailing-slash"` in `wrangler.jsonc` |
-| `/about` redirects to `/about/` with a 301 (the Worker alone would answer 307). | `public/_redirects`, one line per route in `src/lib/routes.ts`; `tests/hosting.unit.spec.ts` keeps them in step |
+| `/about` redirects to `/about/` with a 301 (the Worker alone would answer 307). | `public/_redirects`, one line per route in `src/lib/routes.ts`; `tests/hosting.unit.spec.ts` keeps them in step. The query survives the 301, which an invite link without its slash needs (Cloudflare's docs do not say so; checked with `npx wrangler dev` on 2026-12-24) |
 | A miss gets `404.html` with status 404 and `Cache-Control: public, max-age=0, must-revalidate`, so neither a browser nor Cloudflare answers from a stored miss. | `not_found_handling: "404-page"` in `wrangler.jsonc` |
 | `/_next/static/*` and `/fonts/*` are cached for a year as immutable; everything else is revalidated on every visit. | `public/_headers` |
 | `llms.txt`, `robots.txt` and `app-ads.txt` go out as `text/plain; charset=utf-8`. The Worker alone sends a bare `text/plain`, and a browser would misread the accented letters in `llms.txt`. | `public/_headers` |

@@ -53,3 +53,18 @@ export function pageMetadata({ title, description, path, image = SHARE_IMAGE }: 
     twitter: { card: "summary_large_image", creator: "@dan_0xff", title: shareTitle, description, images: [image.url] },
   };
 }
+
+/**
+ * The same for a page of `unlistedRoutes`: kept out of search results, and its title stands alone, without the
+ * studio's name after it. It names no canonical URL and no `og:url` on purpose: such a page is opened with a query
+ * that matters, and a chat app that followed either address would open the page without it.
+ */
+export function unlistedPageMetadata({ title, description, image }: { title: string; description: string; image: ShareImage }): Metadata {
+  return {
+    title: { absolute: title },
+    description,
+    robots: { index: false },
+    openGraph: { type: "website", siteName: site.name, title, description, images: [image] },
+    twitter: { card: "summary_large_image", creator: "@dan_0xff", title, description, images: [image.url] },
+  };
+}

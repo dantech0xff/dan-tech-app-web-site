@@ -46,6 +46,8 @@ Set it at build time (it is inlined into the static bundle), e.g. in `.env.local
 
 The game page is in the sitemap and has a card on the home page, but it is not in the header, footer or Products page. It says "Out now on Google Play and the App Store" and links both listings from the hero and the closing download section; an install bar that follows the visitor in between shows the store of the visitor's phone (both on a computer). On a computer the page also shows each listing as a QR code (encoded at build time by `src/lib/qr-code.ts`, no dependency). Rules for its copy, which its home card follows too, are in [docs/design-guidelines.md](docs/design-guidelines.md#garage-to-agi-page-idle-ai-tycoon).
 
+`/idle-ai-tycoon/invite/` is the page a Garage to AGI player's invite link opens (`https://dantech.app/idle-ai-tycoon/invite/?c=38a4f1`). It is unlisted on purpose: noindex, in neither the sitemap nor llms.txt, and linked from no page (`unlistedRoutes` in `src/lib/routes.ts`). The code is read in the browser (`src/lib/invite.ts`), and the page stores nothing and sends nothing. Android gets one Google Play button that carries the code as the install referrer, an iPhone or iPad gets two steps (the App Store, then `garagetoagi://invite?code=…`), and a computer gets both stores and a QR code of the same address. Its look and its copy rules are in [docs/design-guidelines.md](docs/design-guidelines.md#invite-page-idle-ai-tycooninvite).
+
 The home page also presents the block puzzle game 1010! (listed in the stores as "Block Puzzle Original"). It has no page on the site: its card links its Google Play and App Store listings (`storeLinks` in `src/content/site.ts`).
 
 `public/app-ads.txt` is the file Google AdMob reads to check who may sell ads in the studio's apps; it holds the studio's AdMob line (add one line per extra ad network, only when mediation is added). AdMob finds it at `https://dantech.app/app-ads.txt` from the developer website of an app's store listing, so that listing's website must be on `dantech.app`.
@@ -64,6 +66,8 @@ Everything search engines read is generated when the site is built, so it is alr
 - `tests/seo.spec.ts`, `tests/structured-data.unit.spec.ts` and `tests/llms.unit.spec.ts` check all of it on every page the sitemap lists.
 
 To add a page: add its route in `src/lib/routes.ts` and its name in `pageNames` (TypeScript refuses a route without one), its description in `pageDescriptions` (`src/content/pages.ts`, used by the page's metadata and by llms.txt), export `metadata` from `pageMetadata()`, render `<JsonLd data={breadcrumbs(routes.thePage)} />` in the page, list it in `src/lib/llms.ts` (a test fails if a route is missing from llms.txt) and add its slash-less 301 to `public/_redirects` (a test checks that too). The sitemap and the SEO tests pick it up by themselves.
+
+To add a page that must stay unlisted (only people who were sent its link should find it): put its route in `unlistedRoutes` instead, export `metadata` from `unlistedPageMetadata()`, and add its 301 at the end of `public/_redirects`. Nothing else: no breadcrumb, no llms.txt line. Tests check that every page under `src/app` is in one of the two lists, and that an unlisted one says noindex and is named nowhere.
 
 ## Project layout
 

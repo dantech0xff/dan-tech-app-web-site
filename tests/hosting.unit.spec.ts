@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
-import { routes } from "../src/lib/routes";
+import { routes, unlistedRoutes } from "../src/lib/routes";
 
 // The Cloudflare Worker's rule files (public/_redirects, public/_headers): pure text checks, no browser page needed.
 
@@ -12,7 +12,7 @@ const rules = (file: string) =>
 
 test("every folder route answers its slash-less URL with a 301", () => {
   const redirects = rules("_redirects").map((line) => line.trim().split(/\s+/));
-  const expected = Object.values(routes)
+  const expected = [...Object.values(routes), ...Object.values(unlistedRoutes)]
     .filter((path) => path !== routes.home)
     .map((path) => [path.replace(/\/$/, ""), path, "301"]);
   expect(redirects).toEqual(expected);

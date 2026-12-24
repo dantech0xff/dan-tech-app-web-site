@@ -11,6 +11,7 @@
 | `/faq/` | `faq/page.tsx` | `FaqList` accordion fed by `src/content/faq.ts`; a group can carry an anchor, as Rutbreak's does (`#rutbreak`, its Help page) |
 | `/privacy/`, `/terms/` | `privacy/page.tsx`, `terms/page.tsx` | Clauses rendered by `LegalDocument`; each page ends with Garage to AGI's own text in full (`#garage-to-agi`), word for word from the game repo's `docs/legal/privacy-policy.md` and `docs/legal/terms-of-service.md` (`content/garage-to-agi-privacy.ts`, `content/garage-to-agi-terms.ts`), rendered by `components/legal-text.tsx` from the small Markdown subset `lib/legal-markdown.ts` parses at build time. Rutbreak has clauses of its own like Duoly's, and shares the studio's general ones; the app and its store listings link them by the anchors in `rutbreakAnchors` (`lib/routes.ts`), and Google Play's account deletion field takes `/privacy/#rutbreak-delete-account` |
 | `/idle-ai-tycoon/` | `idle-ai-tycoon/page.tsx` | Garage to AGI landing page: hero with its facts strip, gameplay, worlds, moments, collect, weekend events, questions, the closing download section (`src/components/idle-ai-tycoon/`), the home page's `NewsletterSection`, and the install bar; `install-bar.tsx` and `gameplay-video.tsx` (the hero's loop and its pause button) are its client components |
+| `/idle-ai-tycoon/invite/` | `idle-ai-tycoon/invite/page.tsx` | The page a Garage to AGI invite link opens, unlisted (`unlistedRoutes`). `idle-ai-tycoon-invite/invite-actions.tsx` is its client component: it reads `?c=` and the device, and shows the buttons, the code and, on a computer, a QR code |
 | 404 | `not-found.tsx` | Exported as `out/404.html` |
 | `sitemap.xml`, `robots.txt` | `sitemap.ts`, `robots.ts` | Forced static for the export |
 | `app-ads.txt` | `public/app-ads.txt` | Plain file for Google AdMob, copied to the site root as it is |
@@ -44,6 +45,7 @@ All of it is produced at build time and lands in the static HTML.
 
 - `src/app/sitemap.ts` lists `Object.values(routes)` (no `lastmod`, see the README) and `src/app/robots.ts` allows everything and names the sitemap. Both are `force-static`.
 - `pageMetadata()` also sets the robots tags (`index, follow` and Googlebot's large-preview directives). Only pages built with it get them, so `not-found.tsx` keeps Next's lone `noindex`; setting robots in the root layout gave the 404 page two conflicting tags.
+- `unlistedRoutes` (`src/lib/routes.ts`) holds the pages left out of all of it on purpose. `unlistedPageMetadata()` gives them noindex and a share card, and neither a canonical address nor `og:url`, since their query matters.
 - `src/lib/structured-data.ts` builds the JSON-LD; `components/json-ld.tsx` writes it into a `<script type="application/ld+json">` (`toJsonLd` escapes `<`, so no value can close the tag). `layout.tsx` renders `siteGraph()` (Organization with its social profiles and the founder, plus WebSite) on every page, and pages add `breadcrumbs()`, `productsGraph()`, `faqPage()` or `gamePage()`. Page nodes refer to the studio by `@id`, which resolves on the same page.
 - Share cards (Open Graph and Twitter) are 1200×630 pictures in `public/assets/share/`, rendered by `scripts/make-share-images.mjs` from the HTML templates in `scripts/share-images/` and committed; `pageMetadata()` defaults to the studio's card and adds `twitter:image` with the `summary_large_image` card. `tests/seo.spec.ts` decodes each card to check its size and weight.
 - `src/app/llms.txt/route.ts` (`force-static`) writes `out/llms.txt` from `src/lib/llms.ts`, which reads the same content as the pages and the markup: `pageDescriptions` in `src/content/pages.ts` (each page's meta description and its line in llms.txt), `apps`, `game` and `storeLinks`. `public/_headers` sends it as `text/plain; charset=utf-8`, so the accented letters in it (Kim Tài) are read correctly.
@@ -69,6 +71,7 @@ Copy that repeats or is data-like sits in `src/content/` (`site.ts` links, store
 `components/store-button.tsx` is the light store badge (Google Play, App Store) used by the products sections, the 1010!
 home card and the game page (hero, install bar, closing section). `lib/qr-code.ts` is a small QR Code encoder (byte mode,
 level M, versions 1 to 6) that `idle-ai-tycoon/store-qr-codes.tsx` runs at build time, so the page ships finished SVGs.
+The invite page alone runs it in the browser, where its code is known.
 
 ## Tests (`tests/`)
 
@@ -83,11 +86,12 @@ level M, versions 1 to 6) that `idle-ai-tycoon/store-qr-codes.tsx` runs at build
   below the sticky header, every picture and the pixel font served, hard-edged pixel art, and the font preloaded on that page only.
   The home page's games group checks the marquee names, the 1010! store links (clickable over the tilted phone), the
   Garage to AGI card's link and that card's copy rules.
-- `seo.spec.ts` — for every page the sitemap lists: canonical address, title and description length, share tags that match, unique titles, robots tags, valid JSON-LD that points at the studio, breadcrumbs named like the title, and the page-specific markup (apps, FAQ, game). Also `robots.txt` and the 404 `noindex`.
+- `seo.spec.ts` — for every page the sitemap lists: canonical address, title and description length, share tags that match, unique titles, robots tags, valid JSON-LD that points at the studio, breadcrumbs named like the title, and the page-specific markup (apps, FAQ, game). Also `robots.txt` and the 404 `noindex`, that every page under `src/app` is in `routes` or `unlistedRoutes`, and that an unlisted page says noindex and is named by no list and no other page.
+- `invite.spec.ts`, `invite.unit.spec.ts`: the invite page per device (buttons and their addresses, with a code, without one and with a bad one), without JavaScript and when the script never arrives, that the code reaches no other host but in the Google Play link and nothing is stored, the share card, the words, 320 to 1280px; and the code's parsing, symbols and links.
 - `byte-range.unit.spec.ts` — the Worker script's answer to video range requests (206, 416, If-Range, pass-through).
 - `legal-markdown.unit.spec.ts` — the legal Markdown parser, and that Garage to AGI's published policy has sections 1 to 15, its four tables, a date and none of the owner's blanks or notes.
 - `structured-data.unit.spec.ts`, `llms.unit.spec.ts`, `qr-code.unit.spec.ts` and `mailto-and-newsletter.unit.spec.ts` — pure logic (no browser): the QR Code's structure (finder and timing patterns, both format copies), the JSON-LD builders and their escaping, the llms.txt layout and its rules (every page listed, no email, the game's line), the mailto builders and the endpoint client. `copy-rules.ts` holds the banned-word lists the game page's tests share.
 - `hosting.unit.spec.ts` — the Cloudflare Worker's rule files: one 301 in `public/_redirects` for every folder route in
-  `src/lib/routes.ts`, and the immutable caching and UTF-8 text rules in `public/_headers`.
+  `src/lib/routes.ts` (unlisted ones too), and the immutable caching and UTF-8 text rules in `public/_headers`.
 
 Runs on desktop Chrome and a Pixel 7 profile against the static export.

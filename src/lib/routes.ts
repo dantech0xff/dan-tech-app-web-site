@@ -12,6 +12,15 @@ export const routes = {
 
 export type SitePath = (typeof routes)[keyof typeof routes];
 
+/**
+ * Pages reached only by a link somebody was sent. They are left out on purpose of everything that is built from
+ * `routes` (the sitemap, llms.txt, breadcrumbs, internal links), and `unlistedPageMetadata` says noindex.
+ */
+export const unlistedRoutes = {
+  /** The page a Garage to AGI player's invite link opens, with the player's code in `?c=`. */
+  garageToAgiInvite: "/idle-ai-tycoon/invite/",
+} as const;
+
 /** Name of each page in breadcrumbs. A page's <title> starts with its name (the home page has its own title). */
 export const pageNames = {
   [routes.home]: "Home",
