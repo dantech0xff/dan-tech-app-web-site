@@ -37,7 +37,7 @@ test("anything else counts as no code", () => {
 
 test("the screen shows the six letters as symbols, three and three", () => {
   expect(shownCode("38a4f1")).toBe("38# 4@1");
-  expect(shownCode("abcdef")).toBe("#%* $&@");
+  expect(shownCode("abcdef")).toBe("#%+ $&@");
   expect(shownCode("012345")).toBe("012 345");
   expect(shownCode("678900")).toBe("678 900");
 });

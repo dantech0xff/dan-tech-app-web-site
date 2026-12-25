@@ -88,7 +88,7 @@ one for iPhone). Code: `src/app/idle-ai-tycoon/invite/`, `src/components/idle-ai
 - **Copy rules (owner).** Unlike the game page, this one names the chips: 300 to each player. They are paid when the
   friend sells their first startup, never for the install, and the page says so once. No "free", no price, no promise of
   real money, few words. A test scans for them.
-- **The code.** Six hex digits in every address, one of them a letter at least; on the screen a to f are the symbols `# % * $ & @`, shown three and three
+- **The code.** Six hex digits in every address, one of them a letter at least; on the screen a to f are the symbols `# % + $ & @`, shown three and three
   (`38a4f1` is `38# 4@1`), as in the game. A missing or bad code gives the same page with plain store links, and no error.
 - **By device.** Android: one button, then the code with a small PLAY WITH THE CODE for somebody who has the game already.
   iPhone and iPad: two steps, then the code. A computer: both stores, the code, and a QR code of the invite's address.

@@ -7,7 +7,7 @@ import { unlistedRoutes } from "./routes";
  * (address, store referrer, app link); only the screen, here and in the game, shows its letters as symbols.
  */
 
-const SYMBOLS: Record<string, string> = { a: "#", b: "%", c: "*", d: "$", e: "&", f: "@" };
+const SYMBOLS: Record<string, string> = { a: "#", b: "%", c: "+", d: "$", e: "&", f: "@" };
 
 /** The code in a page's query (`location.search`), in lower case; null when there is none or the game would not take it. */
 export function inviteCode(search: string): string | null {
