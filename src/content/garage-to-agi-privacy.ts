@@ -1,13 +1,10 @@
 /*
  * Garage to AGI's privacy policy as the owner approved it: sections 1 to 15 of docs/legal/privacy-policy.md in the
- * game's repo (commit 9d8bf6c, the RevenueCat markers of version 1.3.1), word for word but for "a few markers of your
- * game" where the repo says markers "of how far you got" (the notifications switch is not progress), with the owner's
- * blanks filled in (the date it went live here; Vietnam; admin@dantech.app; the postal address line left out, as no
- * public address is set). The privacy
- * page renders it with LegalMarkdown.
+ * game's repo, word for word as of 25 December 2026, version 1.7.0 of the game. The postal address line is left out,
+ * as no public address is set. The privacy page renders it with LegalMarkdown.
  *
- * On 24 December 2026 the parts on inviting a friend were added (sections 2, 3, 4, 9 and 12), word for word from the
- * same file. That file also has text on Google Play Games and Game Center, which is not published here yet.
+ * Added on 24 December 2026: inviting a friend (sections 2, 3, 4, 9 and 12). On 25 December: Google Play Games and
+ * Game Center (sections 2 to 5, 7, 9 and 11) and the emoji on the WORLD map (section 12).
  *
  * To publish a new version, copy that file's public part here again, one string
  * per line, and update the date.
@@ -15,7 +12,7 @@
 export const garageToAgiPrivacy = [
   "# Privacy Policy: Garage to AGI",
   "",
-  "Last updated: 24 December 2026",
+  "Last updated: 25 December 2026",
   "",
   "This policy explains what information the Garage to AGI mobile game (\"the game\") collects, why, who",
   "receives it and the choices you have. It applies to the game on Google Play (`com.dantech.idle_ai_lab`)",
@@ -31,8 +28,10 @@ export const garageToAgiPrivacy = [
   "",
   "## 2. In short",
   "",
-  "- You do not create an account or sign in. The game never asks for your name, email address, phone",
-  "  number or contacts.",
+  "- You do not create an account with us. The game never asks for your name, email address, phone number",
+  "  or contacts.",
+  "- If you have a profile in Google Play Games (Android) or use Game Center (iPhone), the game signs you in",
+  "  to it when it opens, so that your achievements and scores appear there (section 3).",
   "- Your progress is saved on your device. There is no cloud save.",
   "- The game uses Google AdMob for the rewarded ads you choose to watch, Google Firebase for analytics,",
   "  crash reports and remote settings, and RevenueCat for purchases. They receive the device and usage",
@@ -56,9 +55,22 @@ export const garageToAgiPrivacy = [
   "| Crash reports: the stack trace, device model, OS version, free memory and storage, the app's state at the time of the crash and the game's recent log lines, and a crash-reporting installation ID | Google (Firebase Crashlytics) | Find and fix crashes |",
   "| A Firebase installation ID, the app version, and your device's language, country and time zone | Google (Firebase Remote Config) | Deliver game settings without an update: daily ad limits, some prices in chips within fixed ranges, feature switches, the links shown in Settings and which ads to request |",
   "| A random anonymous app user ID created by the purchases SDK, your purchase history (product, transaction ID, price, currency, dates and subscription status), store receipt data, and device and app information; while analytics storage is allowed (where Google's consent form applies, only with your consent), also the Firebase app instance ID and a few markers of your game: the furthest tutorial step and where you skipped the story or the tutorial, your era and furthest model, how many times you made an Exit (in groups), the furthest day of the daily reward claimed, and whether the game's notifications are on (all removed when analytics storage no longer is) | RevenueCat, and Google or Apple as the store you buy from | Validate, deliver and restore purchases and subscriptions; purchase statistics, and how far players get and how many come back, matched with game analytics only while analytics storage is allowed |",
+  "| If you use Google Play Games or Game Center: your player ID, name and picture there, the achievements you unlock and how far you are on the way to others, your scores on four boards (models shipped this week, deepest layer, companies sold, best revenue a second) and when you play; on Android, Google's Play Games software also collects analytics and diagnostic information about how it works | Google (Play Games Services) or Apple (Game Center), under your account with them; other players see your name, picture and scores on the boards, as your settings there allow | Show your achievements and your place among other players |",
   "| On Android, the link that led you to install the game, which Google Play keeps for a while. While inviting a friend is available and before you sell your first startup, the game asks Google Play for it when it starts, until it has kept the answer | Google (Firebase Analytics), whose software in the game reads this link by itself, whether inviting is available or not: where the install came from, for example that it was an invite, but not the code. The game itself looks in the link for a friend's invite code, on your device, and keeps nothing else of it; a code it finds goes to our server (section 12) | See where players come from; team you up with the friend who invited you, without typing the code |",
   "| Your consent and tracking choices | Your device; Google receives the consent signal | Remember and apply your choices |",
   "| Your email address and anything you write to us | Us and our email provider | Answer your support request |",
+  "",
+  "**Google Play Games and Game Center.** These are services of Google and Apple, not ours. The game asks the",
+  "one on your phone whether you have a profile there: on Android when it opens; on an iPhone or iPad after",
+  "your first model ships or when you tap SIGN IN on the TROPHIES screen, and, once you were signed in there,",
+  "each time it opens. If you do, you are signed in with nothing asked. If you do not, its own screen may",
+  "invite you once, after your first model ships; close it and the game plays the same. While you are signed",
+  "in, the game sends it the achievements you have unlocked, also those from before you signed in, how far you",
+  "are on the way to others, and your four scores. The game shows you the first ten players of each board with",
+  "the names Google or Apple give it.",
+  "It does not keep those names, sends nothing of this to our servers and does not link it to the anonymous",
+  "online ID of section 12. In the consoles Google and Apple give us we see the boards and totals. Section 5",
+  "says how to stop it.",
   "",
   "The game does not collect your name, contact details, phone number, contacts, photos, precise location",
   "or payment card details (Google and Apple handle payment). Local notifications and the picture you can",
@@ -79,6 +91,7 @@ export const garageToAgiPrivacy = [
   "| Non-personalised rewarded ads, ad measurement, fraud prevention | Legitimate interests (a free game funded by optional ads) |",
   "| Analytics | Your consent where it is required; elsewhere legitimate interests (improving the game) |",
   "| Crash reports and remote settings | Legitimate interests (keeping the game stable and tuned) |",
+  "| Signing in to Google Play Games or Game Center and sending your achievements and scores there | Legitimate interests (showing your progress in the profile you made there); what Google and Apple do with it as your provider follows their own policies |",
   "| Online features (section 12) | Legitimate interests (running events, boards and invites fairly), and performance of the contract for rewards you earn |",
   "| Showing your lab and its region on the WORLD map (section 12) | Your consent, given with SHOW MY LAB; you can withdraw it at any time in SHOP → SETTINGS |",
   "| Support | Performance of the contract and legitimate interests |",
@@ -93,6 +106,10 @@ export const garageToAgiPrivacy = [
   "- **Tracking on iPhone.** After the consent form the game may show Apple's tracking prompt. If you choose",
   "  \"Ask App Not to Track\", the IDFA is not used. You can change this in iOS Settings → Privacy & Security",
   "  → Tracking.",
+  "- **Google Play Games and Game Center.** On Android, sign this game out or choose another profile in your",
+  "  phone's Play Games settings (or hold the game's icon and tap \"Choose profile\", where your phone shows",
+  "  it). On iPhone, turn Game Center off in iOS Settings → Game Center. Who can see your profile there is a",
+  "  setting of Google's or Apple's too. The game plays the same signed out.",
   "- **Android advertising ID.** You can reset or delete it in your device settings (on most phones,",
   "  Settings → Privacy → Ads, or Settings → Google → Ads).",
   "- **US state privacy laws (for example California).** We do not sell personal information for money.",
@@ -123,6 +140,9 @@ export const garageToAgiPrivacy = [
   "  (https://firebase.google.com/support/privacy) and RevenueCat's Privacy Policy",
   "  (https://www.revenuecat.com/privacy).",
   "- **Google and Apple** as the stores that sell the game's items and process payments.",
+  "- **Google Play Games or Game Center**, if you use it: your achievements and scores, which other players",
+  "  can see as your settings there allow. See Google's Privacy Policy above and Apple's \"Game Center &",
+  "  Privacy\" (https://www.apple.com/legal/privacy/data/en/game-center/).",
   "- **Authorities**, when the law requires it, and a buyer of the game if it is ever transferred (we will",
   "  tell you first).",
   "",
@@ -143,6 +163,7 @@ export const garageToAgiPrivacy = [
   "| Crash reports (Firebase Crashlytics) | 90 days |",
   "| Ads (AdMob) and remote settings (Remote Config) | As described in Google's privacy policy and Firebase's privacy information (section 7) |",
   "| Purchase records (RevenueCat) | As long as needed to restore your purchases and to meet accounting and tax obligations |",
+  "| Achievements and scores at Google Play Games or Game Center | Until you delete them there (section 11), or as Google or Apple decide; the board of models shipped starts again every week |",
   "| Support emails | Up to two years after the conversation ends |",
   "| Online data (section 12) | Until you delete it in the game or ask us to delete it |",
   "| The record kept after you delete your online data (a keyed hash of the ID, the date it was first seen, the date of the deletion and, if you used invites, the two facts named in section 12) | 180 days, then deleted automatically |",
@@ -172,6 +193,9 @@ export const garageToAgiPrivacy = [
   "- Online data: SHOP → SETTINGS → Delete online data, when online features are available to you, or email",
   "  us. The same card has an \"Online features\" switch: when it is off, the game sends nothing to our",
   "  servers. It also has \"Show my lab on the WORLD\", which takes your lab off the map (section 12).",
+  "- Achievements and scores: on Android, delete this game's data in your Play Games profile",
+  "  (https://play.google.com/games/profile). For Game Center, ask Apple, which holds them under your Apple",
+  "  Account (https://privacy.apple.com).",
   "- Consent and tracking: section 5.",
   "- Data held by Google or RevenueCat for the game: email us. Because there is no account, we cannot always",
   "  tell which data is yours; for purchases, send the store order number so we can find the records. We",
@@ -196,7 +220,7 @@ export const garageToAgiPrivacy = [
   "|---|---|",
   "| The anonymous account ID, the date our server first saw it, the day of your last visit and, if you took your lab off the WORLD map, when you last did | Tell players apart without an account; hold scores and titles to what is possible since that date (anti-cheat); find records nobody uses any more; keep a lab you hid from being put back by an older request |",
   "| A lab name the server picks from its own word lists, or that you pick from the same lists (players cannot type names), when you last picked one, your equipped title and the titles the server has accepted for you | Shown on boards and in events; the name also on the WORLD map, if you show your lab; the time of your last pick lets the name change at most once a day |",
-  "| If you show your lab on the WORLD map: your lab's era, funding round, valuation and revenue, up to four of its talents (characters of the game), when it was last seen, and the region of the map it stands in (a block about 300 km wide) | Show your lab to other players on the map |",
+  "| If you show your lab on the WORLD map: your lab's era, funding round, valuation and revenue, up to four of its talents (characters of the game), when it was last seen, the region of the map it stands in (a block about 300 km wide) and, if you leave an emoji over it, which of the game's six it is and when you left it | Show your lab, and your emoji for an hour, to other players on the map |",
   "| Ranked weekend events you join (the Hackathon, its seasonal specials, Benchmark Wars): when you joined, your best score and when you reached it, whether a score was above what is possible (and how close the highest came), your bracket of up to 50 labs, for Benchmark Wars the stage of the game your lab is at (the Garage, eras 1 to 3, or the layers) so brackets group similar labs, and your final rank. Events without a leaderboard (GPU Shortage, Launch Week) store nothing about you on our servers: the game plays them on your phone | Run the event leaderboard; hold scores to what is possible since you joined (anti-cheat); give the rank rewards |",
   "| Rewards the server holds for you and whether you collected them | Give each reward once |",
   "| If you open INVITE A FRIEND or come with a friend's code: your invite code and when you got it; which anonymous ID came with whose code, when, and the lab names of both; whether you sold your first startup in the game (an Exit) and when our server heard of it; how many friends you were rewarded for | Reward you and your friend once each, for ten friends at most |",
@@ -247,6 +271,11 @@ export const garageToAgiPrivacy = [
   "  within about the last hour. A player who keeps the map open can also see roughly when your lab comes",
   "  onto it or leaves it.",
   "  The map never shows your ID or the name of a place.",
+  "- While the map offers it, you can leave one of six emoji over your lab. Every player who opens the WORLD",
+  "  tab within the next hour can see it, and your lab's card tells them how many minutes ago you left it, so",
+  "  they can tell that you were playing then. After the hour our server no longer shows it, and deletes it",
+  "  the next time it stores your lab, or with your lab's record. A new emoji takes the old one's place;",
+  "  taking your lab off the map deletes it at once.",
   "- The game sends your lab again each time you come back to it and about every 15 minutes while you play,",
   "  whether the WORLD tab is open or not. Your lab leaves the map an hour after it was last sent.",
   "",
