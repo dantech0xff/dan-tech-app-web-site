@@ -1,6 +1,6 @@
 /*
- * Garage to AGI's terms of service as published on 23 December 2026: the text above the line of
- * docs/legal/terms-of-service.md in the game's repo (commit 95a0456), word for word, with the publish date. The owner's
+ * Garage to AGI's terms of service as published on 26 December 2026: the text above the line of
+ * docs/legal/terms-of-service.md in the game's repo (commit 9cd0dd8), word for word, with the publish date. The owner's
  * rule of 19 November 2026: the text describes the game and its service only, with no word on law, courts or legal
  * matters, so it has no sections on liability or governing law. The terms page renders it with LegalText. To publish a
  * new version, copy the approved text here again, one string per line, and update the date here and on the terms page.
@@ -8,7 +8,7 @@
 export const garageToAgiTerms = [
   "# Terms of Service: Garage to AGI",
   "",
-  "Last updated: 23 December 2026",
+  "Last updated: 26 December 2026",
   "",
   "## 1. Agreement",
   "",
@@ -113,8 +113,7 @@ export const garageToAgiTerms = [
   "Epic or better; the 50th since your last Legendary is Legendary. Where the current era has specialists of",
   "a rarity, half of that rarity's results go to them. A ten-recruit pull always contains an Epic or better.",
   "A duplicate specialist refunds 30 chips. Odds are never changed remotely; if an update changes them, the",
-  "odds screen shows the new values before you recruit. The game is not offered in Belgium, South Korea or",
-  "mainland China.",
+  "odds screen shows the new values before you recruit.",
   "",
   "## 9. Rewarded ads",
   "",
